@@ -131,7 +131,9 @@ footer .qr{width:17px;height:17px}
 html.dark .appicon.time .f,html.dark .appicon.time .c[data-value="0"]{background:#fff!important}
 #zoomPortrait{cursor:zoom-in;border:0}
 #portraitDialog{border:0;padding:0;background:transparent;max-width:min(92vw,600px);max-height:88dvh;overflow:visible;position:fixed}
-#portraitDialog::backdrop{background:#000c}
+/* Blur only the page behind the profile menu; photo viewer hides all underlying layers. */
+#backdrop.profile-blur{-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+#portraitDialog::backdrop{background:#000}
 #portraitDialog img{display:block;max-width:min(92vw,600px);max-height:83dvh;object-fit:contain;border-radius:12px}
 #closePortrait{position:absolute;inset-inline-end:7px;top:7px;background:#151515c9;color:#fff;border-radius:50%;width:36px;height:36px;font-size:25px;line-height:1;z-index:1}
 html.dark footer .signature{mix-blend-mode:normal;opacity:1}
@@ -146,6 +148,12 @@ footer .footer-mark img{border-radius:0}
 #appsPanel .launcher-life-mark .life-letter{fill:#111}
 html.dark #appsPanel .launcher-life-mark .life-bg{fill:transparent}
 html.dark #appsPanel .launcher-life-mark .life-letter{fill:#fff}
+/* Same Life mark in the Systems directory, at existing project icon size. */
+.itemtitle .launcher-life-mark{height:17px;width:17px;flex:0 0 17px;display:block}
+.itemtitle .launcher-life-mark .life-bg{fill:#fff}
+.itemtitle .launcher-life-mark .life-letter{fill:#111}
+html.dark .itemtitle .launcher-life-mark .life-bg{fill:transparent}
+html.dark .itemtitle .launcher-life-mark .life-letter{fill:#fff}
 #appsPanel .appicon .launcher-dark-logo{display:none}
 html.dark #appsPanel .appicon .launcher-day-logo{display:none}
 html.dark #appsPanel .appicon .launcher-dark-logo{display:block;background:transparent}
@@ -161,8 +169,8 @@ html.dark #appsPanel .appicon .launcher-dark-logo{display:block;background:trans
 const $=id=>document.getElementById(id), L=['en','fa','ar','de','fr','ru'],labels=['English','فارسی','العربية','Deutsch','Français','Русский'];const dictionary={en:['ALL','Directory','Search results','← Back','No matching modules found.','Search modules, protocols, tools...','Dark theme: off','Dark theme: on','Site','Git','Drive','items'],fa:['همه','دسته‌بندی‌ها','نتایج جستجو','بازگشت →','موردی یافت نشد.','جستجو در ماژول‌ها، پروتکل‌ها و ابزارها...','حالت تیره: خاموش','حالت تیره: روشن','سایت','گیت','درایو','مورد'],ar:['الكل','الدليل','نتائج البحث','رجوع →','لم يتم العثور على نتائج.','البحث في الوحدات...','المظهر الداكن: إيقاف','المظهر الداكن: تشغيل','الموقع','جيت','درايف','عناصر'],de:['ALLE','Verzeichnis','Suchergebnisse','← Zurück','Keine passenden Module gefunden.','Module und Tools suchen...','Dunkles Design: aus','Dunkles Design: ein','Site','Git','Drive','Einträge'],fr:['TOUT','Répertoire','Résultats de recherche','← Retour','Aucun module trouvé.','Rechercher des modules...','Thème sombre : désactivé','Thème sombre : activé','Site','Git','Drive','éléments'],ru:['ВСЕ','Каталог','Результаты поиска','← Назад','Модули не найдены.','Поиск модулей...','Тёмная тема: выкл.','Тёмная тема: вкл.','Сайт','Git','Диск','элементов']};
 let lang='en',dark=false,group=null,search='',panel='';try{lang=localStorage.getItem('soheil_info_lang')||'en';dark=localStorage.getItem('soheil_info_dark')==='1'}catch(e){}if(!L.includes(lang))lang='en';const T=()=>dictionary[lang],idx=()=>L.indexOf(lang),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');const svg=s=>'<svg class="icon" viewBox="0 0 24 24">'+s+'</svg>';const groupIcons=[svg('<path d="m4 17 7-7-7-6M13 19h7"/>'),svg('<polygon points="12 2 20.5 7 20.5 17 12 22 3.5 17 3.5 7"/><path d="M3.5 8L12 13L20.5 8"/>'),svg('<ellipse cx="12" cy="7" rx="8.5" ry="5"/><path d="M3.5 7V17A8.5 5 0 0 0 20.5 17V7"/>'),svg('<rect x="3" y="3" width="7.5" height="7.5" rx="1"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1"/>'),svg('<rect x="3" y="3" width="18" height="18" rx="2"/><rect x="8.5" y="8.5" width="7" height="7" rx=".5"/>')];
 let savedScroll=0;
-function close(){const wasOpen=!!panel;panel='';$('backdrop').classList.remove('show');document.querySelectorAll('.popover').forEach(e=>e.classList.remove('show'));if(wasOpen){document.body.classList.remove('menu-lock');document.body.style.top='';window.scrollTo(0,savedScroll)}['language','launcher','profile'].forEach(id=>$(id).setAttribute('aria-expanded','false'))}
-function open(id){close();savedScroll=window.scrollY;panel=id;document.body.style.top=(-savedScroll)+'px';document.body.classList.add('menu-lock');$(id).classList.add('show');$(id).scrollTop=0;$('backdrop').classList.add('show');const trigger={langPanel:'language',appsPanel:'launcher',profilePanel:'profile'}[id];if(trigger)$(trigger).setAttribute('aria-expanded','true')}
+function close(){const wasOpen=!!panel;panel='';$('backdrop').classList.remove('show','profile-blur');document.querySelectorAll('.popover').forEach(e=>e.classList.remove('show'));if(wasOpen){document.body.classList.remove('menu-lock');document.body.style.top='';window.scrollTo(0,savedScroll)}['language','launcher','profile'].forEach(id=>$(id).setAttribute('aria-expanded','false'))}
+function open(id){close();savedScroll=window.scrollY;panel=id;document.body.style.top=(-savedScroll)+'px';document.body.classList.add('menu-lock');$(id).classList.add('show');$(id).scrollTop=0;$('backdrop').classList.add('show');$('backdrop').classList.toggle('profile-blur',id==='profilePanel');const trigger={langPanel:'language',appsPanel:'launcher',profilePanel:'profile'}[id];if(trigger)$(trigger).setAttribute('aria-expanded','true')}
 function toggle(id){if(panel===id)close();else{if(id==='langPanel')renderLanguages();if(id==='appsPanel'){renderApps();document.dispatchEvent(new Event('tokenomist-app-open'))}if(id==='profilePanel')renderProfile();open(id)}}
 function showSearch(v){$('searchBar').hidden=!v;$('searchToggle').setAttribute('aria-expanded',String(v));if(v){close();$('search').focus({preventScroll:true})}else{if($('searchBar').contains(document.activeElement))document.activeElement.blur();search='';$('search').value='';$('clear').style.display='none';directory()}}
 $('searchToggle').onclick=()=>showSearch($('searchBar').hidden);
@@ -180,7 +188,7 @@ git:'<g transform="translate(1.2 1.2) scale(.9)"><path d="M9 19c-4.3 1.3-4.3-2.2
 drive:'<g transform="translate(2.4 2.4) scale(.8)"><path d="M8 3h8l7 12-4 7H5l-4-7L8 3Zm0 0 11 19M16 3 5 22M1 15h22"/></g>'
 };
 function source(kind,label,url){return url?`<a class="source-icon" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(label)}" title="${esc(label)}">${svg(sourceIcons[kind])}</a>`:`<span class="source-placeholder" role="img" aria-label="${esc(label)} — ${lang==='fa'?'لینک تعریف نشده':'No link defined'}" title="${esc(label)} — ${lang==='fa'?'لینک تعریف نشده':'No link defined'}">${svg(sourceIcons[kind])}</span>`}
-function row(item,g){const [en,fa,ed,fd,site,git,drive]=item;const title=lang==='fa'?fa:en,desc=lang==='fa'?fd:ed;return `<article class="item"><div class="item-copy"><div class="itemtitle" title="${esc(title)}">${MODEL.projectIcons[en]?`<img class="projectlogo" alt="" src="${MODEL.projectIcons[en]}">`:''}<span>${esc(title)}</span></div><p class="itemdesc" title="${esc(desc)}">${esc(desc)}</p></div><div class="sources" dir="ltr">${source('site',title+' — '+T()[8],site)}${source('git',title+' — GitHub',git)}${source('drive',title+' — Google Drive',drive)}</div></article>`}
+function row(item,g){const [en,fa,ed,fd,site,git,drive]=item;const title=lang==='fa'?fa:en,desc=lang==='fa'?fd:ed;return `<article class="item"><div class="item-copy"><div class="itemtitle" title="${esc(title)}">${en==='Life 1.2'&&g[0]==='systems'?launcherLifeMark:MODEL.projectIcons[en]?`<img class="projectlogo" alt="" src="${MODEL.projectIcons[en]}">`:''}<span>${esc(title)}</span></div><p class="itemdesc" title="${esc(desc)}">${esc(desc)}</p></div><div class="sources" dir="ltr">${source('site',title+' — '+T()[8],site)}${source('git',title+' — GitHub',git)}${source('drive',title+' — Google Drive',drive)}</div></article>`}
 function directory(){
  const wrap=$('directory'),q=search.trim().toLowerCase();
  if(q){let match=[];MODEL.groups.forEach(g=>g[2].forEach(i=>{if([...i.slice(0,4),...g[1]].join(' ').toLowerCase().includes(q))match.push([i,g])}));wrap.innerHTML=`<div class="sectionhead">${T()[2]}<span class="tiny">${match.length} ${T()[11]}</span></div>`+(match.length?match.map(([i,g])=>row(i,g)).join(''):`<p class="tiny" style="text-align:center;padding:30px">${T()[4]}</p>`);return}
