@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 160 160" width="160" height="160">
+  <title>MoneyLab</title>
+  <defs><g id="quartets"><rect width="160" height="160" fill="white"/><path d="M0 0H80A80 80 0 0 1 0 80Z" fill="#050505"/><path d="M160 0V80A80 80 0 0 1 80 0Z" fill="#ffbd00"/><path d="M160 160H80A80 80 0 0 1 160 80Z" fill="#0838ef"/><path d="M0 160V80A80 80 0 0 1 80 160Z" fill="#d90c05"/></g>
+  </defs>
+  <g transform="translate(-122 -81)"><g transform="translate(122 81)"><g transform="translate(80 80) rotate(45) scale(.7071067812) translate(-80 -80)"><use xlink:href="#quartets"/></g></g>
+</g>
+</svg>
