@@ -5,17 +5,17 @@
   const HOUR_MS = 60 * 60 * 1000;
   const DAY_MS = 24 * HOUR_MS;
   const DAY_NAMES_VISUAL = [
-    "جمعه",
-    "پنجشنبه",
-    "چهارشنبه",
-    "سه‌شنبه",
-    "دوشنبه",
+    "شنبه",
     "یکشنبه",
-    "شنبه"
+    "دوشنبه",
+    "سه‌شنبه",
+    "چهارشنبه",
+    "پنجشنبه",
+    "جمعه"
   ];
 
   // Visual order is left-to-right. Logical day index remains Saturday=0 ... Friday=6.
-  const VISUAL_TO_DAY_INDEX = [6, 5, 4, 3, 2, 1, 0];
+  const VISUAL_TO_DAY_INDEX = [0, 1, 2, 3, 4, 5, 6];
 
   const els = {
     headings: document.getElementById("dayHeadings"),
@@ -202,7 +202,7 @@
         const knownText = result.known ? stateLabel(result.state) : "وضعیت تقویم نامشخص";
         cell.setAttribute(
           "aria-label",
-          `${DAY_NAMES_VISUAL[6 - dayIndex]}، ${range}، ${knownText}${past ? "، گذشته" : ""}`
+          `${DAY_NAMES_VISUAL[dayIndex]}، ${range}، ${knownText}${past ? "، گذشته" : ""}`
         );
         if (result.known && !past && (result.state === "blue" || result.state === "yellow")) {
           cell.dataset.selectable = "true";
