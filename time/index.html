@@ -9,11 +9,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500;600;700&family=Vazirmatn:wght@100..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="time.css?v=20261211-1">
-  <link rel="stylesheet" href="availability.css">
+  <link rel="stylesheet" href="time.css?v=20261211-2">
+  <link rel="stylesheet" href="availability.css?v=2">
   <script src="calendars.js" defer></script>
   <script src="timestamp.js" defer></script>
   <script src="page.js" defer></script>
+  <script src="availability.js" defer></script>
 </head>
 <body>
 <main>
@@ -21,10 +22,9 @@
     <a class="brand" href="../index.html" lang="en" dir="ltr">soheil.info <span>/ time</span></a>
     <button id="themeToggle" type="button" aria-label="حالت تاریک" aria-pressed="false">شب / روز</button>
   </header>
-  <nav class="time-tabs" aria-label="ابزارهای زمان"><button type="button" data-tab="clock" aria-pressed="true">Clock · ساعت</button><button type="button" data-tab="calendar" aria-pressed="false">Calendar · تقویم</button><button type="button" data-tab="converter" aria-pressed="false">Converter · تبدیل</button></nav>
   <div id="clock" class="time-view">
   <section class="today" aria-labelledby="pageTitle">
-    <h1 id="pageTitle">زمان</h1>
+    <h1 id="pageTitle" class="sr-only">زمان</h1>
     <p id="todayFa">در حال دریافت تاریخ…</p>
     <p id="todayEn" lang="en" dir="ltr"></p>
   </section>
@@ -38,7 +38,7 @@
       </div>
     </div>
     <div class="clock-panel">
-      <div class="panel-heading"><h2>ساعت</h2></div>
+      <div class="panel-heading"><h2>ساعت محلی</h2></div>
       <div class="visual-stage"><svg id="analogClock" viewBox="0 0 200 200" role="img" aria-label="ساعت دستگاه" class="analog">
         <circle class="clock-ring" cx="100" cy="100" r="88"/>
         <g id="clockTicks"></g>
@@ -52,7 +52,7 @@
     </div>
   </section>
   </div>
-  <div id="availability" class="time-view" hidden><h2 class="availability-title">برنامهٔ هفتگی</h2><section class="week-controls" aria-label="کنترل هفته">
+  <div id="availability" class="time-view"><span id="calendar" class="anchor"></span><section class="week-controls" aria-label="کنترل هفته">
       <button id="olderWeek" class="arrow-button latin" type="button" aria-label="هفتهٔ قبل">‹</button>
       <div class="week-center">
         <p id="weekRange" class="week-range" aria-live="polite">—</p>
@@ -73,7 +73,7 @@
             id="matrixViewport"
             tabindex="0"
             role="group"
-            aria-label="برای تغییر ساعت بالا یا پایین و برای تغییر هفته چپ یا راست بکشید"
+            aria-label="برنامهٔ هفتگی؛ برای تغییر هفته از دکمه‌ها یا کلیدهای چپ و راست استفاده کنید"
           >
             <div class="hour-stack" id="hourStack"></div>
           </div>
@@ -81,7 +81,7 @@
 
         <div class="matrix-meta">
           <span class="latin">Asia/Tehran</span>
-          <span id="visibleHours" class="latin">08:00 — 15:00</span>
+          <span id="visibleHours" class="latin">00:00 — 24:00</span>
         </div>
 
         <div class="legend" aria-label="راهنمای وضعیت‌ها">
@@ -104,11 +104,11 @@
         </div>
       </div>
 
-      <p class="instruction">برای دیدن ساعت‌های دیگر، بالا یا پایین بروید.</p>
-      <p class="instruction">برای دیدن هفته‌های دیگر، چپ یا راست بروید.</p>
+      <p class="instruction">زمان‌های قابل هماهنگی من به وقت تهران. برای تعیین وقت، یکی از زمان‌های مناسب را انتخاب و با من هماهنگ کنید.</p>
+      <a class="meeting-link" href="mailto:soheil.nikzad@gmail.com?subject=Meeting%20request">هماهنگی جلسه</a>
       <p id="dataStatus" class="data-status" role="status"></p>
     </section></div>
-  <div id="converter" class="time-view" hidden>
+  <div id="converter" class="time-view">
   <section class="tool" aria-labelledby="timestampTitle">
     <div class="section-title"><h2 id="timestampTitle">مبدل نشان زمان</h2></div>
     <div class="controls">
@@ -132,11 +132,11 @@
     <div id="calendarResults" class="calendar-results" aria-live="polite" aria-atomic="true"></div>
   </section>
   <details class="tool technical">
-    <summary><span>جزئیات فنی و راهنما</span><span aria-hidden="true">＋</span></summary>
+    <summary><span>جزئیات فنی و راهنمای Timestamp</span><span aria-hidden="true">＋</span></summary>
     <div class="tech"><div class="box">عدد ترکیبی<b id="code">—</b></div><div class="box">ثانیه از مبدأ<b id="sec">—</b></div><div class="box digits">۲۱ رقم مبنای چهار<b id="digits">—</b></div></div>
     <button id="helpBtn" type="button">راهنما و فرمول Timestamp</button>
     <div class="technical-notes">
-      <p>تاریخ امروز، ساعت و منطقهٔ زمانی از تنظیمات همین دستگاه گرفته می‌شوند. نمایش ساعت هر ثانیه به‌روز می‌شود.</p>
+      <p>نشان از ۲۱ رقم مبنای چهار تشکیل شده و مبدأ آن ۲۰۲۶/۰۱/۰۱ ساعت ۰۰:۰۰ UTC است. هر ثانیه، ساعت دستگاه و اختلاف UTC در عدد ترکیبی کد می‌شوند. برای نگاشت رنگ‌ها، فرمول و مثال عددی، راهنمای بالا را باز کنید.</p>
       <p>تقویم‌ها با Intl مرورگر محاسبه می‌شوند. قمری از نوع حسابی islamic-civil با چرخهٔ ۳۰ساله و مبدأ مدنی است و ممکن است با رؤیت محلی هلال یک روز اختلاف داشته باشد.</p>
       <p>بازهٔ تبدیل تقویم از ۱۹ ژوئیهٔ ۶۲۲ تا ۳۱ دسامبر ۳۰۰۰ میلادی است و هر روز از نیمه‌شب محاسبه می‌شود.</p>
     </div>
@@ -145,15 +145,14 @@
   <footer><a href="../index.html">بازگشت به صفحهٔ اصلی</a><span lang="en" dir="ltr">soheil.info / time</span></footer>
 </main>
 <dialog id="help"><button class="close" id="closeHelp">بستن</button><h2>راهنمای Tokenomist Timestamp</h2><div class="help">
-<p>این نشان، زمان را با ۲۱ خانهٔ متغیر چهارحالته نمایش می‌دهد. شش خانهٔ سرمه‌ایِ حرف T و نقطهٔ بالای راست ثابت‌اند و جزو داده نیستند.</p>
-<p>رنگ‌ها: سرمه‌ای=۰، آبی روشن=۱، قرمز=۲، زرد=۳. در حالت شب، خانه‌های سرمه‌ای سفید نمایش داده می‌شوند و همچنان مقدار ۰ دارند. بنابراین ظرفیت خام نشان ۴²¹ حالت است.</p>
-<p>مبدأ زمان: ۲۰۲۶/۰۱/۰۱ ساعت ۰۰:۰۰:۰۰ UTC. اختلاف UTC نیز در همان عدد ذخیره می‌شود؛ بازهٔ −۱۲:۰۰ تا +۱۴:۰۰ با گام ۱۵ دقیقه، یعنی ۱۰۵ حالت.</p>
+<p>Tokenomist Timestamp یک نشان بصری ۷×۷ است که یک عدد صحیح در مبنای چهار را کدگذاری می‌کند. ۲۱ خانه حامل رقم، هفت خانه ثابت (حرف T و نقطهٔ بالا سمت راست) و سایر خانه‌ها خالی هستند. رقم شمارهٔ ۱ پرارزش‌ترین رقم است و رقم ۲۱ کم‌ارزش‌ترین. ترتیب خانه‌ها طبق استاندارد نشان است، نه ترتیب سادهٔ سطرها.</p>
+<div class="digit-key" dir="ltr"><span><i style="background:#020260"></i>0</span><span><i style="background:#48B7FF"></i>1</span><span><i style="background:#CC0000"></i>2</span><span><i style="background:#FFB600"></i>3</span></div><p>هر رنگ یک رقم است: سرمه‌ای=۰، آبی روشن=۱، قرمز=۲، زرد=۳. در شب، صفر با سفید نشان داده می‌شود. ظرفیت خام ۴²¹ = ۴٬۳۹۸٬۰۴۶٬۵۱۱٬۱۰۴ حالت است؛ همهٔ این حالت‌ها الزاماً زمان معتبر استاندارد نیستند.</p>
+<p>مبدأ: ۱ ژانویهٔ ۲۰۲۶، ساعت ۰۰:۰۰:۰۰ UTC (۱۱ دی ۱۴۰۴). هر ثانیهٔ سپری‌شده از مبدأ شمارش می‌شود. اختلاف زمان محلی با UTC از −۱۲:۰۰ تا +۱۴:۰۰ با گام ۱۵ دقیقه به یکی از ۱۰۵ مقدار ممکن تبدیل می‌شود. بنابراین عدد ترکیبی هم لحظهٔ UTC و هم اختلاف محلی را در خود دارد.</p>
 <code>offset_code = (offset_minutes + 720) / 15<br>combined_index = elapsed_utc_seconds × 105 + offset_code</code>
-<p>برای خواندن نشان:</p><code>offset_code = combined_index mod 105<br>offset_minutes = offset_code × 15 − 720<br>elapsed_seconds = floor(combined_index / 105)</code>
-<p>استاندارد فعلی بازهٔ زمانی مبدأ تا پایان سال ۳۰۰۰ را پوشش می‌دهد. در حالت زنده، ساعت دستگاه مبنای نمایش است؛ بنابراین این نسخه ابزار نمایش زمان است، نه اثبات رمزنگاری‌شدهٔ زمان.</p>
+<p>عدد ترکیبی به ۲۱ رقم مبنای چهار تبدیل می‌شود؛ صفرهای آغازین نیز حفظ می‌شوند. مثال: در خود مبدأ با اختلاف UTC برابر صفر، offset_code برابر ۴۸ و عدد ترکیبی ۴۸ است (۳۰۰ در مبنای چهار، با صفرهای آغازین تا ۲۱ رقم). یک ثانیه بعد عدد ترکیبی ۱۵۳ می‌شود.</p><p>برای خواندن نشان:</p><code>offset_code = combined_index mod 105<br>offset_minutes = offset_code × 15 − 720<br>elapsed_seconds = floor(combined_index / 105)</code>
+<p>با افزودن ثانیه‌های بازیابی‌شده به مبدأ، زمان UTC به دست می‌آید و با افزودن اختلاف محلی، زمان محلی محاسبه می‌شود. استاندارد فعلی بازهٔ زمانی مبدأ تا پایان سال ۳۰۰۰ را پوشش می‌دهد. در حالت زنده، ساعت دستگاه مبنای نمایش است؛ بنابراین این نسخه ابزار نمایش زمان است، نه اثبات رمزنگاری‌شدهٔ زمان.</p>
 <p>در حالت دستی می‌توان زمان و اختلاف UTC را وارد کرد. همچنین با کلیک روی خانه‌های رنگی، نشان وارد حالت «ویرایش دستی» می‌شود و می‌توان زمان متناظر آن را خواند.</p>
 <p><b>نسخه:</b> Tokenomist Timestamp V 0.1</p>
 </div></dialog>
-<script>(()=>{const panels={clock:document.getElementById('clock'),calendar:document.getElementById('availability'),converter:document.getElementById('converter')};let loaded=false;function select(name){if(!panels[name])name='clock';const stamp=document.querySelector('.timestamp-panel'),composition=document.querySelector('.composition');if(name==='converter')panels.converter.prepend(stamp);else composition.prepend(stamp);for(const [key,panel] of Object.entries(panels))panel.hidden=key!==name;document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tab===name)));if(name==='calendar'){if(!loaded){loaded=true;const script=document.createElement('script');script.src='availability.js';script.onerror=()=>{loaded=false;document.getElementById('dataStatus').textContent='بارگذاری تقویم ناموفق بود.'};document.body.appendChild(script)}else requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')))}}function sync(){select(location.hash.slice(1)||'clock')}document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{if(location.hash==='#'+b.dataset.tab)select(b.dataset.tab);else location.hash=b.dataset.tab});window.addEventListener('hashchange',sync);sync()})();</script>
 </body>
 </html>
