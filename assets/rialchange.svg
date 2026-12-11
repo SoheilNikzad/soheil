@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 160 160" width="160" height="160">
+  <title>RialChange</title>
+  <defs><circle id="disc" cx="80" cy="80" r="80"/>
+  <g id="rialchange-mark" fill="white" transform="translate(-19.53553391 0)"><path fill-rule="evenodd" d="M-5 -44 H26 A31 31 0 0 1 26 18 H5 V44 H-5 Z M5 -34 H26 A21 21 0 0 1 26 8 H5 Z"/><path d="M18.92893 13 H33.07107 L64.07107 44 H49.92893 Z"/><path d="M-25 -44 H-4 V-34 H-15 V44 H-25 Z"/></g>
+  </defs>
+  <g transform="translate(-678 -549)"><g transform="translate(678 549)"><use fill="#ff8700" xlink:href="#disc"/><use transform="translate(80 80)" xlink:href="#rialchange-mark"/></g>
+</g>
+</svg>

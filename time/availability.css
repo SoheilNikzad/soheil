@@ -1,0 +1,272 @@
+#availability{--blue:#48B7FF;--yellow:#FFB600;--red:#CC0000;--navy:#020260;--matrix-size:min(300px,calc(100vw - 78px));--gap:calc(var(--matrix-size)*.0142);--cell:calc((var(--matrix-size) - (6 * var(--gap)))/7);--window-height:calc(7 * var(--cell) + 6 * var(--gap));--step:calc(var(--cell) + var(--gap));padding:8px 0 3px;color:var(--text)}#availability .availability-title{text-align:center;margin-bottom:8px}#availability .latin{font-family:Comfortaa,sans-serif}
+#availability .week-controls{
+  width: var(--matrix-size);
+  margin: 0 auto 14px;
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 42px;
+  direction: ltr;
+  align-items: center;
+  gap: 14px;
+}
+#availability .week-center{
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  direction: rtl;
+}
+#availability .week-range{
+  min-height: 26px;
+  margin: 0;
+  color: #000;
+  font-size: clamp(15px, 2.25vw, 23px);
+  line-height: 1.5;
+  text-align: center;
+}
+#availability .current-week,#availability .arrow-button{
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: #000;
+  font-weight: 200;
+}
+#availability .current-week{
+  min-height: 28px;
+  font-size: clamp(12px, 1.8vw, 17px);
+}
+#availability .arrow-button{
+  width: 42px;
+  height: 42px;
+  font-size: 34px;
+  line-height: 1;
+}
+#availability .arrow-button:disabled{
+  color: #bbb;
+  cursor: default;
+}
+#availability :focus-visible{
+  outline: 2px solid #000;
+  outline-offset: 3px;
+}
+#availability .matrix-shell{
+  position: relative;
+  width: var(--matrix-size);
+  margin-inline: auto;
+}
+#availability .day-headings{
+  display: grid;
+  grid-template-columns: repeat(7, var(--cell));
+  gap: var(--gap);
+  width: var(--matrix-size);
+  margin-bottom: 8px;
+  direction: ltr;
+}
+#availability .day-heading{
+  min-width: 0;
+  overflow: visible;
+  color: #000;
+  direction: rtl;
+  text-align: center;
+  white-space: nowrap;
+  font-size: clamp(8px, 1.5vw, 14px);
+  line-height: 1.4;
+}
+#availability .matrix-row{
+  position: relative;
+  width: var(--matrix-size);
+}
+#availability .matrix-viewport{
+  position: relative;
+  width: var(--matrix-size);
+  height: var(--window-height);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  scroll-snap-type: y mandatory;
+  touch-action: none;
+}
+#availability .matrix-viewport::-webkit-scrollbar{ display: none; }
+#availability .hour-stack{
+  display: grid;
+  grid-template-rows: repeat(24, var(--cell));
+  row-gap: var(--gap);
+  width: var(--matrix-size);
+  direction: ltr;
+}
+#availability .hour-row{
+  display: grid;
+  grid-template-columns: repeat(7, var(--cell));
+  gap: var(--gap);
+  width: var(--matrix-size);
+  height: var(--cell);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+#availability .hour-cell,#availability .legend-square{
+  position: relative;
+  display: block;
+  width: var(--cell);
+  height: var(--cell);
+  aspect-ratio: 1 / 1;
+  border: 0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+#availability .state-blue{ background: var(--blue); }
+#availability .state-yellow{ background: var(--yellow); }
+#availability .state-red{ background: var(--red); }
+#availability .state-navy{ background: var(--navy); }
+#availability .matrix-viewport.data-unavailable::after{
+  content: "دادهٔ تقویم در دسترس نیست";
+  position: sticky;
+  z-index: 4;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  margin-top: calc(-1 * var(--window-height));
+  background: rgba(255, 255, 255, .88);
+  color: #000;
+  direction: rtl;
+  font-size: 11px;
+}
+#availability .time-window{
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  right: calc(100% + 10px);
+  width: 32px;
+  height: var(--window-height);
+  overflow: hidden;
+  direction: ltr;
+  pointer-events: none;
+}
+#availability .time-track{
+  display: grid;
+  grid-template-rows: repeat(24, var(--cell));
+  row-gap: var(--gap);
+  width: 100%;
+  will-change: transform;
+}
+#availability .time-label{
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  height: var(--cell);
+  padding-top: 2px;
+  color: var(--secondary);
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(9px, 1.55vw, 14px);
+  font-weight: 200;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+#availability .matrix-meta{
+  position: relative;
+  z-index: 2;
+  display: flex;
+  direction: ltr;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  height: 0;
+  margin-top: 0;
+  transform: translateY(7px);
+  color: #000;
+  font-size: clamp(11px, 1.7vw, 16px);
+  font-variant-numeric: tabular-nums;
+}
+#availability .legend{
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, var(--cell));
+  grid-template-rows: var(--cell);
+  column-gap: var(--gap);
+  width: var(--matrix-size);
+  margin-top: calc(var(--cell) + var(--gap));
+  direction: ltr;
+  align-items: end;
+}
+#availability .legend-item{
+  position: relative;
+  display: block;
+  height: var(--cell);
+  width: var(--cell);
+  min-width: 0;
+  color: #000;
+  direction: rtl;
+  text-align: center;
+  font-size: clamp(8px, 1.35vw, 13px);
+  line-height: 1.4;
+}
+#availability .legend-item span{
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(var(--cell) * 1.55);
+  margin-bottom: 0;
+}
+#availability .legend-item .legend-square{
+  position: absolute;
+  inset: 0;
+}
+#availability .legend-blue{ grid-column: 1; }
+#availability .legend-yellow{ grid-column: 3; }
+#availability .legend-red{ grid-column: 5; }
+#availability .legend-navy{ grid-column: 7; }
+#availability .instruction,#availability .data-status{
+  margin: 13px auto 0;
+  color: var(--secondary);
+  text-align: center;
+  font-size: clamp(10px, 1.45vw, 13px);
+  line-height: 1.7;
+}
+#availability .instruction + .instruction{ margin-top: 2px; }
+#availability .data-status{
+  min-height: 1.7em;
+  color: #555;
+}
+#availability .data-status.is-error{ color: var(--red); }
+@media (max-width: 520px){#availability .week-controls{ grid-template-columns: 30px minmax(0, 1fr) 30px; gap: 6px; }
+#availability .arrow-button{ width: 30px; height: 36px; font-size: 28px; }
+#availability .time-window{ right: calc(100% + 7px); width: 27px; }
+#availability .legend-item span{ width: calc(var(--cell) * 1.7); }
+
+}@media (prefers-reduced-motion: reduce){#availability .matrix-viewport{ scroll-behavior: auto !important; }
+
+}
+
+#availability .week-range,#availability .current-week,#availability .arrow-button,#availability .day-heading{color:var(--text)}#availability .week-controls{margin-bottom:8px}#availability .data-status{color:var(--secondary)}#availability .instruction{margin-top:6px}#availability .legend{margin-top:24px}#availability .matrix-viewport.data-unavailable::after{background:var(--surface);color:var(--text)}#availability .arrow-button:disabled{opacity:.35}
+
+/* Full 24-hour weekly matrix, no vertical internal scroll. */
+#availability{--matrix-size:min(420px,calc(100vw - 54px));--gap:2px;--cell:calc((var(--matrix-size) - 6 * var(--gap))/7);--row:clamp(9px,3.0vw,15px);--window-height:calc(24 * var(--row) + 23 * var(--gap));padding:5px 0 2px}
+#availability .week-controls{width:min(100%,calc(var(--matrix-size) + 24px));grid-template-columns:25px minmax(0,1fr) 25px;gap:3px;margin:0 auto 3px}
+#availability .week-center{display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
+#availability .week-range{font-size:clamp(10px,3vw,13px);min-height:0;line-height:1.3}
+#availability .current-week{font-size:10px;min-height:24px;flex:none}
+#availability .arrow-button{width:25px;height:28px;min-height:28px;font-size:24px}
+#availability .matrix-shell{transform:translateX(10px)}
+#availability .day-headings{margin-bottom:3px}
+#availability .day-heading{font-size:10px}
+#availability .matrix-viewport{height:var(--window-height);overflow:visible;touch-action:pan-y pinch-zoom;scroll-snap-type:none}
+#availability .hour-stack,#availability .time-track{grid-template-rows:repeat(24,var(--row))}
+#availability .hour-row,#availability .hour-cell,#availability .time-label{height:var(--row);aspect-ratio:auto;scroll-snap-align:none}
+#availability .hour-cell{border-radius:2px;min-height:0;padding:0}
+#availability .time-window{right:calc(100% + 4px);width:23px}
+#availability .time-label{font-size:9px;padding-top:0;align-items:center}
+#availability .matrix-meta{height:auto;margin-top:4px;transform:none;font-size:10px;color:var(--secondary)}
+#availability .legend{display:flex;justify-content:space-between;gap:4px;margin-top:5px;align-items:center}
+#availability .legend-item{display:flex;align-items:center;gap:3px;width:auto;height:auto;font-size:10px;color:var(--text)}
+#availability .legend-item span{position:static;transform:none;width:auto;white-space:nowrap}
+#availability .legend-item .legend-square{position:static;width:10px;height:10px;border-radius:2px;flex:none}
+#availability .instruction,#availability .data-status{font-size:10px;margin-top:3px;line-height:1.5}
+#availability .data-status{min-height:0}
+#availability .meeting-link{display:block;width:max-content;margin:3px auto;padding:3px 10px;border:1px solid var(--border);border-radius:4px;font-size:12px}
+#availability .hour-cell[data-selectable=true]{cursor:pointer}#availability .hour-cell.is-unknown{opacity:.5}
+#availability .hour-cell:focus-visible{outline:2px solid var(--text);outline-offset:0;z-index:3}
+
+/* Preserve calendar state colors in dark mode; keep the navy state discernible. */
+:root[data-theme="dark"] #availability .state-navy{box-shadow:inset 0 0 0 1px #6262a4}
+:root[data-theme="dark"] #availability :focus-visible{outline-color:#fff}

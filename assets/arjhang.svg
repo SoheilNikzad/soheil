@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 160 160" width="160" height="160">
+  <title>Arjhang</title>
+  <defs><circle id="disc" cx="80" cy="80" r="80"/>
+  <g id="arjhang-mark" fill="white" transform="scale(13) translate(-3.5 -3.5)"><path fill-rule="evenodd" d="M0.115384615 0.115384615 H2.5 A2.384615385 2.384615385 0 0 1 2.5 4.884615385 H0.884615385 V6.884615385 H0.115384615 Z M0.884615385 0.884615385 H2.5 A1.615384615 1.615384615 0 0 1 2.5 4.115384615 H0.884615385 Z"/><path d="M2.115384615 4.5 H2.884615385 A1.615384615 1.615384615 0 0 0 6.115384615 4.5 V0.115384615 H6.884615385 V4.5 A2.384615385 2.384615385 0 0 1 2.115384615 4.5 Z"/></g>
+</defs>
+  <g transform="translate(-400 -783)"><g transform="translate(400 783)"><use fill="#d90c05" xlink:href="#disc"/><use transform="translate(80 80)" xlink:href="#arjhang-mark"/></g>
+</g>
+</svg>

@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 160 160" width="160" height="160">
+  <title>Life</title>
+  <defs><circle id="disc" cx="80" cy="80" r="80"/>
+  </defs>
+  <g transform="translate(-122 -549)"><g transform="translate(122 549)"><use fill="#ff8700" xlink:href="#disc"/><path d="M36 36H46V114H124V124H36Z" fill="white"/></g>
+</g>
+</svg>

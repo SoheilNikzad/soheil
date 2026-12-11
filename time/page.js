@@ -2,9 +2,6 @@
   'use strict';
   const el = id => document.getElementById(id);
   const cal = TimeCalendars;
-  const preference = matchMedia('(prefers-color-scheme: dark)');
-  let explicitTheme = false;
-  try { explicitTheme = ['light','dark'].includes(localStorage.getItem('soheil-time-theme')); } catch {}
   function themeLabel() {
     const dark = document.documentElement.dataset.theme === 'dark';
     el('themeToggle').textContent = dark ? '☀ روز' : '☾ شب';
@@ -14,15 +11,7 @@
   el('themeToggle').addEventListener('click', () => {
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = next;
-    explicitTheme = true;
-    try { localStorage.setItem('soheil-time-theme', next); } catch {}
     themeLabel();
-  });
-  preference.addEventListener('change', event => {
-    if (!explicitTheme) {
-      document.documentElement.dataset.theme = event.matches ? 'dark' : 'light';
-      themeLabel();
-    }
   });
   themeLabel();
 
@@ -50,8 +39,9 @@
     if (lastDay !== day) {
       lastDay = day;
       try {
-        el('todayFa').textContent = `${faWeek.format(day)} — ${cal.text(day,'persian','fa')} — ${cal.text(day,'islamic-civil','fa')}`;
-        el('todayEn').textContent = `${enWeek.format(day)} — ${cal.text(day,'persian','en')} — ${cal.text(day,'islamic-civil','en')}`;
+        const compact = (calendar, locale) => new Intl.DateTimeFormat(locale, {calendar, timeZone:'UTC', year:'numeric', month:'numeric', day:'numeric'}).format(day);
+        el('todayFa').textContent = faWeek.format(day) + ' · ' + compact('persian','fa') + ' شمسی · ' + compact('islamic-civil','fa') + ' قمری';
+        el('todayEn').textContent = enWeek.format(day) + ' · ' + compact('gregory','en-GB') + ' · ' + compact('persian','en-GB') + ' SH · ' + compact('islamic-civil','en-GB') + ' AH';
       } catch {
         el('todayFa').textContent = 'این مرورگر از تقویم‌های لازم پشتیبانی نمی‌کند.';
         el('todayEn').textContent = 'Calendar support is unavailable in this browser.';

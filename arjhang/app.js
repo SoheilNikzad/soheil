@@ -76,7 +76,7 @@ $('zoom-in').onclick=()=>zoom(10);$('zoom-out').onclick=()=>zoom(-10);
 $('reset').onclick=()=>{const pattern=state.pattern;state={...fresh(),pattern};pan=[0,0];build();save();toast('تنظیمات نقش بازنشانی شد.');};
 function exportSvg(w,h){
  const copy=$('canvas').cloneNode(true);copy.querySelector('#selection').remove();copy.setAttribute('xmlns',NS);copy.setAttribute('width',w);copy.setAttribute('height',h);copy.removeAttribute('id');copy.removeAttribute('role');copy.removeAttribute('aria-label');copy.querySelectorAll('[data-tile]').forEach(e=>e.removeAttribute('data-tile'));
- const ratio=w/h,view=ratio>18/14?[-9,-9/ratio,18,18/ratio]:[-7*ratio,-7,14*ratio,14];copy.setAttribute('viewBox',view.join(' '));copy.setAttribute('preserveAspectRatio','xMidYMid meet');const title=document.createElementNS(NS,'title');title.textContent='Arjhang — '+meta[state.pattern][0];copy.prepend(title);return new XMLSerializer().serializeToString(copy);
+ const ratio=w/h,view=ratio>18/14?[-9,-9/ratio,18,18/ratio]:[-7*ratio,-7,14*ratio,14];copy.setAttribute('viewBox',view.join(' '));copy.setAttribute('preserveAspectRatio','xMidYMid meet');const title=document.createElementNS(NS,'title');title.textContent='Tiling — '+meta[state.pattern][0];copy.prepend(title);return new XMLSerializer().serializeToString(copy);
 }
 setupExport({svg:exportSvg,code:()=>meta[state.pattern][0],ready:()=>data.length>0,toast});
 $('share').onclick=async()=>{save();const url=location.origin+location.pathname+'#'+encodeURIComponent(JSON.stringify(state));try{await navigator.clipboard.writeText(url);toast('لینک کپی شد؛ با باز کردنش همین طرح و رنگ‌ها برمی‌گردد.');}catch{window.prompt('این لینک، همین طرح و رنگ‌ها را دوباره باز می‌کند:',url);}};
