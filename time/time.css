@@ -53,3 +53,17 @@ footer{padding:7px 2px;font-size:10px}
 .digit-key{display:flex;justify-content:center;gap:14px;margin:8px 0}.digit-key span{display:flex;align-items:center;gap:4px}.digit-key i{display:inline-block;width:18px;height:18px;border-radius:2px}
 :root[data-theme="dark"] .digit-key span:first-child i{background:#fff!important}
 @media(max-width:420px){main{width:calc(100% - 18px)}.visual-stage{width:min(100%,116px)}.controls{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr)}.controls .local-field{grid-column:1/-1;grid-row:1}.controls>.primary{grid-column:auto}.calendar-inputs{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr) minmax(0,1fr) minmax(0,.5fr) auto}.calendar-inputs input,.calendar-inputs select,.calendar-inputs button{font-size:11px;min-width:0;padding-inline:2px}}
+
+/* Uniform converter controls, including native iOS date input. */
+#converter{--field-height:36px;--field-label-height:16px;--field-gap:4px}
+#converter .controls,#converter .calendar-inputs{align-items:end;gap:var(--field-gap)}
+#converter .controls>div,#converter .calendar-inputs>div{display:grid;grid-template-rows:var(--field-label-height) var(--field-height);gap:2px;min-width:0;align-content:end}
+#converter .controls label,#converter .calendar-inputs label{height:var(--field-label-height);line-height:var(--field-label-height);margin:0;padding:0;white-space:nowrap;font-size:10px}
+#converter .controls :is(input,select,button),#converter .calendar-inputs :is(input,select,button){box-sizing:border-box;display:block;width:100%;height:var(--field-height);min-height:var(--field-height);max-height:var(--field-height);margin:0;padding:0 5px;border-radius:4px;font-size:12px;line-height:normal;align-self:end}
+#converter input[type="datetime-local"]{appearance:none;-webkit-appearance:none;min-width:0;max-width:100%;text-align:center;direction:ltr}
+#converter input[type="datetime-local"]::-webkit-date-and-time-value{margin:0;padding:0;min-height:0;text-align:center}
+#converter .calendar-results{grid-auto-rows:1fr;align-items:stretch}
+#converter .result{display:grid;grid-template-rows:15px auto auto;align-content:start;gap:2px}
+#converter .result h3,#converter .result p{margin:0;line-height:1.4}
+@media(max-width:420px){#converter .controls{grid-template-columns:repeat(3,minmax(0,1fr))}#converter .calendar-inputs{grid-template-columns:minmax(0,1.35fr) minmax(0,.75fr) minmax(0,1fr) minmax(0,.55fr) minmax(0,.55fr)}#converter .calendar-inputs :is(input,select,button){font-size:11px;padding-inline:3px}}
+@media(max-width:340px){#converter .calendar-inputs{grid-template-columns:repeat(4,minmax(0,1fr))}#converter .calendar-inputs>div:first-child{grid-column:1/-1!important}}
