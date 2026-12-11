@@ -33,7 +33,7 @@
   const model = {
     busy: [],
     weekOffset: 0,
-    topHour: 8,
+    topHour: 0,
     updatedAt: null,
     coverageStart: null,
     coverageEnd: null,
@@ -204,6 +204,19 @@
           "aria-label",
           `${DAY_NAMES_VISUAL[6 - dayIndex]}، ${range}، ${knownText}${past ? "، گذشته" : ""}`
         );
+        if (result.known && !past && (result.state === "blue" || result.state === "yellow")) {
+          cell.dataset.selectable = "true";
+          cell.tabIndex = 0;
+          cell.setAttribute("role","button");
+          const request = () => {
+            const date = persianDate.format(result.start);
+            const subject = "درخواست هماهنگی جلسه";
+            const body = "سلام، برای هماهنگی جلسه در " + date + " ساعت " + range + " به وقت تهران پیام می‌دهم. لطفاً در صورت امکان تأیید بفرمایید.";
+            location.href = "mailto:soheil.nikzad@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+          };
+          cell.addEventListener("click", request);
+          cell.addEventListener("keydown", e => {if(e.key==="Enter"||e.key===" "){e.preventDefault();request();}});
+        }
         row.appendChild(cell);
       }
 
@@ -214,19 +227,10 @@
     updateWeekButtons();
   }
 
-  function updateVisibleHourText() {
-    els.visibleHours.textContent = `${String(model.topHour).padStart(2, "0")}:00 — ${String(model.topHour + 7).padStart(2, "0")}:00`;
-  }
-
-  function setTopHour(nextHour) {
-    const hour = Math.max(0, Math.min(17, Math.round(nextHour)));
-    const changed = hour !== model.topHour;
-    model.topHour = hour;
-    const { step } = metrics();
-    els.viewport.scrollTop = step * hour;
-    els.timeTrack.style.transform = `translateY(${-step * hour}px)`;
-    updateVisibleHourText();
-    if (changed) hapticTick();
+  function setTopHour() {
+    model.topHour = 0;
+    els.timeTrack.style.transform = "";
+    els.visibleHours.textContent = "00:00 — 24:00";
   }
 
   function hapticTick() {
@@ -264,49 +268,10 @@
     setWeekOffset(model.weekOffset + delta);
   }
 
-  function handleWheel(event) {
-    event.preventDefault();
-    if (model.wheelLocked) return;
-    const vertical = Math.abs(event.deltaY) >= Math.abs(event.deltaX);
-    model.wheelLocked = true;
-    if (vertical) setTopHour(model.topHour + (event.deltaY > 0 ? 1 : -1));
-    else changeWeekBy(event.deltaX > 0 ? 1 : -1);
-    window.setTimeout(() => { model.wheelLocked = false; }, 115);
-  }
-
-  function handlePointerDown(event) {
-    model.pointer = {
-      id: event.pointerId,
-      x: event.clientX,
-      y: event.clientY
-    };
-    els.viewport.setPointerCapture(event.pointerId);
-  }
-
-  function handlePointerUp(event) {
-    if (!model.pointer || model.pointer.id !== event.pointerId) return;
-    const dx = event.clientX - model.pointer.x;
-    const dy = event.clientY - model.pointer.y;
-    model.pointer = null;
-    const threshold = 22;
-    if (Math.max(Math.abs(dx), Math.abs(dy)) < threshold) return;
-    if (Math.abs(dx) > Math.abs(dy)) changeWeekBy(dx < 0 ? 1 : -1);
-    else setTopHour(model.topHour + (dy < 0 ? 1 : -1));
-  }
-
   function handleKey(event) {
-    if (event.key === "ArrowDown") {
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
       event.preventDefault();
-      setTopHour(model.topHour + 1);
-    } else if (event.key === "ArrowUp") {
-      event.preventDefault();
-      setTopHour(model.topHour - 1);
-    } else if (event.key === "ArrowLeft") {
-      event.preventDefault();
-      changeWeekBy(1);
-    } else if (event.key === "ArrowRight") {
-      event.preventDefault();
-      changeWeekBy(-1);
+      changeWeekBy(event.key === "ArrowLeft" ? 1 : -1);
     }
   }
 
@@ -355,20 +320,7 @@
     renderWeek();
   }
 
-  els.viewport.addEventListener("wheel", handleWheel, { passive: false });
-  els.viewport.addEventListener("pointerdown", handlePointerDown);
-  els.viewport.addEventListener("pointerup", handlePointerUp);
-  els.viewport.addEventListener("pointercancel", () => { model.pointer = null; });
   els.viewport.addEventListener("keydown", handleKey);
-  els.viewport.addEventListener("scroll", () => {
-    const { step } = metrics();
-    const nearest = Math.max(0, Math.min(17, Math.round(els.viewport.scrollTop / step)));
-    if (nearest !== model.topHour) {
-      model.topHour = nearest;
-      els.timeTrack.style.transform = `translateY(${-step * nearest}px)`;
-      updateVisibleHourText();
-    }
-  }, { passive: true });
 
   els.older.addEventListener("click", () => changeWeekBy(-1));
   els.newer.addEventListener("click", () => changeWeekBy(1));
