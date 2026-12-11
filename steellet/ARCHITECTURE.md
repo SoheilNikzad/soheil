@@ -33,3 +33,6 @@ Controlled drawing revision, verified dimensions/tolerances and material grade, 
 
 ## Design system
 MoneyLab Brandbook Design Study v0.1: #020260, #48B7FF, #FFB600, #CC0000 (Bitcoin orange #F7931A is supplementary). Outfit for English, Vazirmatn for Persian, Noto Sans Arabic for Arabic. Offline lab uses installed fonts/fallbacks and no remote fonts.
+
+## Reproducible test command
+`node steellet/tests/bip39.test.cjs` (Node 18+). The separate `tool/offline.html` is byte-identical to `tool/index.html` at publication. Download it without entering any recovery data. Browser security review is still required.
