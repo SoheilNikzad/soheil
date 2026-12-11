@@ -20,7 +20,7 @@ export function setupExport({svg,code,ready,toast}){
    const blob=fmt==='svg'?new Blob([source],{type:mime}):await raster(source,w,h,mime,Number($('jpeg-quality').value)/100);
    const preview=await readDataUrl(blob);if(revision!==generation)return;
    if(objectUrl){const old=objectUrl;setTimeout(()=>URL.revokeObjectURL(old),60000);}
-   objectUrl=URL.createObjectURL(blob);const filename=`arjhang-${code()}-${w}x${h}.${fmt==='jpeg'?'jpg':fmt}`;
+   objectUrl=URL.createObjectURL(blob);const filename=`tiling-${code()}-${w}x${h}.${fmt==='jpeg'?'jpg':fmt}`;
    current={blob,file:new File([blob],filename,{type:mime}),filename};
    $('export-image').src=preview;$('export-image').alt=`پیش‌نمایش ${fmt.toUpperCase()}، ${fa(w)} در ${fa(h)} پیکسل`;
    $('download-file').href=objectUrl;$('download-file').download=filename;$('download-file').textContent=`دانلود ${fmt.toUpperCase()}`;
@@ -42,5 +42,5 @@ export function setupExport({svg,code,ready,toast}){
  $('jpeg-quality').oninput=()=>{$('jpeg-quality-out').textContent=fa($('jpeg-quality').value)+'٪';invalid();};
  document.querySelectorAll('[data-pixels]').forEach(b=>b.onclick=()=>{preset(Number(b.dataset.pixels));generate();});
  $('download-file').onclick=()=>{toast('درخواست دانلود ارسال شد؛ اگر فایل باز نشد، «باز کردن فایل» را بزن.');};
- $('share-file').onclick=async()=>{if(!current)return;try{await navigator.share({files:[current.file],title:'Arjhang'});}catch(e){if(e.name!=='AbortError'){$('export-status').textContent='اشتراک‌گذاری در این نمایشگر در دسترس نیست؛ «دانلود» یا «باز کردن فایل» را امتحان کن.';}}};
+ $('share-file').onclick=async()=>{if(!current)return;try{await navigator.share({files:[current.file],title:'Tiling'});}catch(e){if(e.name!=='AbortError'){$('export-status').textContent='اشتراک‌گذاری در این نمایشگر در دسترس نیست؛ «دانلود» یا «باز کردن فایل» را امتحان کن.';}}};
 }
