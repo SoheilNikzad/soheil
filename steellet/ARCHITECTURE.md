@@ -36,3 +36,8 @@ MoneyLab Brandbook Design Study v0.1: #020260, #48B7FF, #FFB600, #CC0000 (Bitcoi
 
 ## Reproducible test command
 `node steellet/tests/bip39.test.cjs` (Node 18+). The separate `tool/offline.html` is byte-identical to `tool/index.html` at publication. Download it without entering any recovery data. Browser security review is still required.
+
+## Optical reader — revision distinction (owner clarification)
+- Legacy redundant cylinder: four visible columns × 64 bits can contain all 256 bits in one correctly aligned view. Column-major software convention remains subject to physical zero and polarity confirmation.
+- New unique circumference: multiple views; four 16×4 patches are a provisional software model, not a validated three-disc grouping.
+- `tool/scanner.html` is a standalone local optical reader with live camera, local image picker, four-corner calibration, luminance classification, axis reversal, manual correction, explicit per-view confirmation, synthetic test image and recovery to raw hex or BIP39 words. It uses no external scripts, fonts or network connections. Camera permission and local file support depend on the browser. No automatic metal geometry or reflection decoder has been validated; use only synthetic specimens on the public website. Independently verify a known public wallet address.
