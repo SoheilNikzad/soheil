@@ -11,7 +11,6 @@
   el('themeToggle').addEventListener('click', () => {
     const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = next;
-    try { localStorage.setItem('soheil-time-theme', next); } catch {}
     themeLabel();
   });
   themeLabel();
