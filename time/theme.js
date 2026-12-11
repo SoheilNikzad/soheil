@@ -1,7 +1,2 @@
-// Apply the preference before first paint. Storage may be unavailable in private contexts.
-(() => {
-  let saved;
-  try { saved = localStorage.getItem('soheil-time-theme'); } catch {}
-  const dark = saved === 'dark';
-  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-})();
+// Always start in light mode; the theme button changes the current page only.
+document.documentElement.dataset.theme = 'light';
