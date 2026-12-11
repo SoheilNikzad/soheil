@@ -2,6 +2,6 @@
 (() => {
   let saved;
   try { saved = localStorage.getItem('soheil-time-theme'); } catch {}
-  const dark = saved === 'dark' || (saved !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+  const dark = saved === 'dark';
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
 })();
