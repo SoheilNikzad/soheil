@@ -22,7 +22,7 @@ const palettes=[
 ];
 const fresh=()=>({version:2,pattern:0,palette:0,size:100,rotation:0,stroke:1.2,colors:{},paint:{},pan:[0,0]});
 let state=fresh(),legacyPaint=null;
-try{const hash=location.hash.slice(1),raw=hash||localStorage.getItem('arjhang-v2')||localStorage.getItem('arjhang-v1');if(raw){const old=JSON.parse(decodeURIComponent(raw));if(old.version!==2){legacyPaint=old.paint;old.paint={};old.palette=old.palette===0&&!hash?0:(Number(old.palette)||0)+1;old.version=2;}Object.assign(state,old);}}catch{}
+try{const hash=location.hash.slice(1),raw=hash||localStorage.getItem('tiling-v2')||localStorage.getItem('tiling-v1');if(raw){const old=JSON.parse(decodeURIComponent(raw));if(old.version!==2){legacyPaint=old.paint;old.paint={};old.palette=old.palette===0&&!hash?0:(Number(old.palette)||0)+1;old.version=2;}Object.assign(state,old);}}catch{}
 state.pattern=Number.isInteger(state.pattern)&&state.pattern>=0&&state.pattern<8?state.pattern:0;
 state.palette=Number.isInteger(state.palette)&&state.palette>=0&&state.palette<palettes.length?state.palette:0;
 state.size=Math.max(20,Math.min(400,Number(state.size)||100));state.rotation=Math.max(0,Math.min(180,Number(state.rotation)||0));state.stroke=Math.max(0,Math.min(3,Number(state.stroke)||0));
@@ -32,7 +32,7 @@ const validColor=c=>/^#[0-9a-f]{6}$/i.test(c||'');
 const sequence=()=>meta[state.pattern][0].split('.').map(Number);
 const color=n=>validColor(state.colors[n])?state.colors[n]:palettes[state.palette].colors[[3,4,6,8,12].indexOf(n)];
 const paintKey=id=>`${state.pattern}|${id}`;
-function save(){state.pan=pan;try{localStorage.setItem('arjhang-v2',encodeURIComponent(JSON.stringify(state)))}catch{}}
+function save(){state.pan=pan;try{localStorage.setItem('tiling-v2',encodeURIComponent(JSON.stringify(state)))}catch{}}
 function toast(t){$('toast').textContent=t;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),3400);}
 function regular(n,r=10){return Array.from({length:n},(_,i)=>[12+r*Math.cos(-Math.PI/2+i*2*Math.PI/n),12+r*Math.sin(-Math.PI/2+i*2*Math.PI/n)]);}
 function gallery(){
