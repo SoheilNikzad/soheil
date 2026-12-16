@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 160 160" width="160" height="160">
+  <title>RAAKH</title>
+  <defs><circle id="disc" cx="80" cy="80" r="80"/>
+  <g id="raakh-r" fill="white"><path fill-rule="evenodd" d="M-5 -44 H21 A31 31 0 0 1 21 18 H5 V44 H-5 Z M5 -34 H21 A21 21 0 0 1 21 8 H5 Z"/><path d="M14.26239 13 H27.73761 L55.73761 44 H42.26239 Z"/></g>
+  <g id="raakh-mark"><use xlink:href="#raakh-r"/><use transform="scale(-1 1)" xlink:href="#raakh-r"/></g>
+  </defs>
+  <g transform="translate(-678 -783)">
+    <g transform="translate(678 783)"><use fill="#d90c05" xlink:href="#disc"/>
+<use transform="translate(80 80)" xlink:href="#raakh-mark"/>
+</g>
+  </g>
+</svg>

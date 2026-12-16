@@ -1,8 +1,10 @@
-# FFN — Freight Forwarding Network
+# FFN — Fleet Forwarding Network
 An interoperability platform for independent logistics networks, maintained by RaakhNet.
 
-- Product: https://raakhnet.github.io/ffn/
-- Working browser prototype: https://raakhnet.github.io/ffn/demo.html
+- Product: https://soheil.info/ffn/
+- GitHub Pages mirror: https://raakhnet.github.io/ffn/
+- Product workspace: https://soheil.info/ffn/workspace.html
+- Legacy browser research demo: demo.html (retained for reproducibility; not the main product entry).
 
 ## Four operating modes
 Cargo handover, cross-network direct delivery, fleet roaming, and multi-network forwarding. Geography, network membership, and authorization are independent. Customs boundaries are optional, not assumed.
