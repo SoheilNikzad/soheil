@@ -69,9 +69,9 @@ $('canvas').addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId)||!g
 $('canvas').addEventListener('pointerup',e=>{if(!gesture)return;const wasMoved=gesture.moved;pointers.delete(e.pointerId);if(!wasMoved){const p=worldPoint(e),pos=[p.x,p.y];if(mode==='explore'){selected=nearestVertex(data[state.pattern],pos);inspect();}else{const t=nearby(data[state.pattern],pos).find(t=>inside(pos,t.polygon));if(t){const colors=palettes[state.palette].swatches||palettes[state.palette].colors,current=state.paint[paintKey(t.id)]||color(t.polygon.length);state.paint[paintKey(t.id)]=colors[(colors.indexOf(current)+1)%colors.length];render();save();}}}if(pointers.size===0){gesture=null;save();}else gesture={pinch:true,moved:true};});
 $('canvas').addEventListener('pointercancel',()=>{pointers.clear();gesture=null;});
 ['size','rotation','stroke'].forEach(id=>$(id).oninput=()=>{state[id]=Number($(id).value);if(id==='stroke')render();else{transform();inspect();}save();});
-$('help').onclick=()=>$('help-dialog').showModal();$('close-help').onclick=()=>$('help-dialog').close();
-$('explore').onclick=()=>setMode('explore');$('paint').onclick=()=>setMode('paint');$('center').onclick=()=>{pan=[0,0];transform();save();};
-$('next-vertex').onclick=()=>{const p=selected?.point||[0,0];selected=nearestVertex(data[state.pattern],[p[0]+1,p[1]+.3]);const r=state.rotation*Math.PI/180,z=state.size/100,pt=selected.point;if(Math.abs((pt[0]*Math.cos(r)-pt[1]*Math.sin(r))*z)>3||Math.abs((pt[0]*Math.sin(r)+pt[1]*Math.cos(r))*z)>4)selected=nearestVertex(data[state.pattern],[0,0]);setMode('explore');};
+$('details-toggle').onclick=()=>{const p=$('details-panel'),open=p.hidden;p.hidden=!open;$('details-toggle').setAttribute('aria-expanded',String(open));};
+$('explore').onclick=()=>setMode('explore');$('paint').onclick=()=>setMode('paint');
+
 function zoom(d){state.size=Math.max(20,Math.min(400,state.size+d));$('size').value=state.size;transform();inspect();save();}
 $('zoom-in').onclick=()=>zoom(10);$('zoom-out').onclick=()=>zoom(-10);
 $('reset').onclick=()=>{state.palette=0;state.colors={};state.paint={};gallery();controls();render();save();toast('رنگ‌ها به حالت پیش‌فرض برگشتند.');};
