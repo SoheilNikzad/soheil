@@ -27,7 +27,7 @@ state.pattern=Number.isInteger(state.pattern)&&state.pattern>=0&&state.pattern<8
 state.palette=Number.isInteger(state.palette)&&state.palette>=0&&state.palette<palettes.length?state.palette:0;
 state.size=Math.max(20,Math.min(400,Number(state.size)||100));state.rotation=Math.max(0,Math.min(180,Number(state.rotation)||0));state.stroke=Math.max(0,Math.min(3,Number(state.stroke)||0));
 for(const k of ['colors','paint'])if(!state[k]||typeof state[k]!=='object')state[k]={};
-let data=[],selected=null,mode='explore',pan=Array.isArray(state.pan)&&state.pan.length===2?state.pan.map(n=>Math.max(-2.5,Math.min(2.5,Number(n)||0))):[0,0],toastTimer;
+let data=[],selected=null,mode='paint',pan=Array.isArray(state.pan)&&state.pan.length===2?state.pan.map(n=>Math.max(-2.5,Math.min(2.5,Number(n)||0))):[0,0],toastTimer;
 const validColor=c=>/^#[0-9a-f]{6}$/i.test(c||'');
 const sequence=()=>meta[state.pattern][0].split('.').map(Number);
 const color=n=>validColor(state.colors[n])?state.colors[n]:palettes[state.palette].colors[[3,4,6,8,12].indexOf(n)];
@@ -47,7 +47,7 @@ function controls(){
  ['size','rotation','stroke'].forEach(id=>{$(id).value=state[id];});updateOutputs();
 }
 function updateOutputs(){$('size-out').textContent=fa(state.size)+'٪';$('zoom-label').textContent=fa(state.size)+'٪';$('rotation-out').textContent=fa(state.rotation)+'°';$('stroke-out').textContent=fa(state.stroke);}
-function build(){selected=nearestVertex(data[state.pattern],[0,0]);gallery();controls();render();$('canvas').setAttribute('aria-label',`شبکهٔ ${meta[state.pattern][1]}؛ یک رأس را لمس کنید`);document.querySelector('.edition-num').textContent=`${String(state.pattern+1).padStart(2,'0')} / 08`;}
+function build(){selected=nearestVertex(data[state.pattern],[0,0]);gallery();controls();render();$('canvas').setAttribute('aria-label',`شبکهٔ ${meta[state.pattern][1]}؛ یک کاشی را لمس کنید`);document.querySelector('.edition-num').textContent=`${String(state.pattern+1).padStart(2,'0')} / 08`;}
 function transform(){const z=state.size/100;$('world').setAttribute('transform',`translate(${pan[0]} ${pan[1]}) rotate(${state.rotation}) scale(${z})`);updateOutputs();}
 function render(){
  const pal=palettes[state.palette],d=data[state.pattern];$('bg').setAttribute('fill',pal.bg);
@@ -69,6 +69,7 @@ $('canvas').addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId)||!g
 $('canvas').addEventListener('pointerup',e=>{if(!gesture)return;const wasMoved=gesture.moved;pointers.delete(e.pointerId);if(!wasMoved){const p=worldPoint(e),pos=[p.x,p.y];if(mode==='explore'){selected=nearestVertex(data[state.pattern],pos);inspect();}else{const t=nearby(data[state.pattern],pos).find(t=>inside(pos,t.polygon));if(t){const colors=palettes[state.palette].swatches||palettes[state.palette].colors,current=state.paint[paintKey(t.id)]||color(t.polygon.length);state.paint[paintKey(t.id)]=colors[(colors.indexOf(current)+1)%colors.length];render();save();}}}if(pointers.size===0){gesture=null;save();}else gesture={pinch:true,moved:true};});
 $('canvas').addEventListener('pointercancel',()=>{pointers.clear();gesture=null;});
 ['size','rotation','stroke'].forEach(id=>$(id).oninput=()=>{state[id]=Number($(id).value);if(id==='stroke')render();else{transform();inspect();}save();});
+$('help').onclick=()=>$('help-dialog').showModal();$('close-help').onclick=()=>$('help-dialog').close();
 $('explore').onclick=()=>setMode('explore');$('paint').onclick=()=>setMode('paint');$('center').onclick=()=>{pan=[0,0];transform();save();};
 $('next-vertex').onclick=()=>{const p=selected?.point||[0,0];selected=nearestVertex(data[state.pattern],[p[0]+1,p[1]+.3]);const r=state.rotation*Math.PI/180,z=state.size/100,pt=selected.point;if(Math.abs((pt[0]*Math.cos(r)-pt[1]*Math.sin(r))*z)>3||Math.abs((pt[0]*Math.sin(r)+pt[1]*Math.cos(r))*z)>4)selected=nearestVertex(data[state.pattern],[0,0]);setMode('explore');};
 function zoom(d){state.size=Math.max(20,Math.min(400,state.size+d));$('size').value=state.size;transform();inspect();save();}
@@ -84,5 +85,5 @@ window.addEventListener('hashchange',()=>location.reload());
 try{
  const res=await fetch('./periodic.json');if(!res.ok)throw Error('data');data=await res.json();
  if(legacyPaint&&Object.keys(legacyPaint).length){try{const old=await(await fetch('./tilings.json')).json();for(const [k,c]of Object.entries(legacyPaint)){const [pi,ti]=k.split(':').map(Number),p=old[pi]?.polygons?.[ti];if(!p||!validColor(c))continue;const pos=[0,1].map(j=>p.reduce((s,v)=>s+v[j],0)/p.length),t=nearby(data[pi],pos).find(t=>inside(pos,t.polygon));if(t)state.paint[`${pi}|${t.id}`]=c;}}catch{}}
- build();save();$('loading').remove();
+ build();setMode('paint');save();$('loading').remove();
 }catch(e){$('loading').textContent='دریافت الگوها انجام نشد. صفحه را دوباره باز کن.';console.error(e);}
