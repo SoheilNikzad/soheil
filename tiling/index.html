@@ -5,11 +5,11 @@
 <title>Tiling — کارگاه نقش و هندسه</title>
 <meta name="description" content="هشت کاشی‌کاری نیمه‌منتظم را بساز، رنگ کن و هندسهٔ هر رأس را کشف کن.">
 <meta name="theme-color" content="#f5f2e9">
-<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<link rel="icon" href="icon.svg?v=2" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <header class="topbar">
- <a class="brand" href="./" aria-label="کاشی‌کاری، صفحهٔ اصلی"><img src="icon.svg" width="38" height="38" alt=""><span><b dir="ltr">Tiling</b><small>کارگاه نقش و هندسه</small></span></a>
+ <a class="brand" href="./" aria-label="کاشی‌کاری، صفحهٔ اصلی"><img src="icon.svg?v=2" width="38" height="38" alt=""><span><b dir="ltr">Tiling</b><small>کارگاه نقش و هندسه</small></span></a>
  <div class="edition"><span class="dot"></span> نسخهٔ آزمایشی <span class="edition-num" dir="ltr">01 / 08</span></div>
  <div class="mode-switch" role="group" aria-label="حالت کار"><button class="active" id="explore">کشف هندسه</button><button id="paint">رنگ‌آمیزی</button></div><button class="export export-icon" id="export" aria-label="خروجی طرح" title="خروجی طرح"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg></button>
 </header>
@@ -32,10 +32,11 @@
 <section class="canvas-area" aria-label="بوم تعاملی">
 
  <div class="stage" id="stage"><svg id="canvas" viewBox="-9 -7 18 14" preserveAspectRatio="xMidYMid slice" role="img" aria-label="شبکهٔ مربع و هشت‌ضلعی؛ برای بررسی یک رأس را لمس کنید"><rect id="bg" x="-100" y="-100" width="200" height="200" fill="#eee8db"></rect><g id="world"><g id="tiles"></g><g id="selection"></g></g></svg><div id="loading" class="loading">در حال آماده‌کردن نقش…</div><div class="canvas-note" id="canvas-note">یک رأس را لمس کن؛ قاعده‌اش را ببین.</div><div class="zoom-control"><button id="zoom-in" aria-label="بزرگ‌نمایی">+</button><span id="zoom-label">۱۰۰٪</span><button id="zoom-out" aria-label="کوچک‌نمایی">−</button></div></div>
- <div id="details-panel" hidden><div class="inspector" aria-live="polite"><div class="inspector-title"><div><span class="eyebrow">در این نقطه چه می‌گذرد؟</span><h2 id="pattern-name">مربع و هشت‌ضلعی</h2></div></div><div class="vertex-content"><div id="vertex-chips" class="vertex-chips" dir="ltr"></div><div class="angle-result"><div id="equation" dir="ltr"></div><strong dir="ltr">= 360° <span>✓</span></strong></div></div><p id="vertex-description">یک مربع و دو هشت‌ضلعی، بدون فاصله، یک دور کامل را می‌پوشانند.</p></div>
- <footer class="canvas-footer"><span id="pattern-code" dir="ltr">4.8.8</span><span>بکش برای جابه‌جایی · لمس برای انتخاب</span><button id="share" class="text-button" title="آدرسی برای بازکردن دوبارهٔ همین الگو، رنگ‌ها و اندازه">کپی لینک این طرح <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M13 4h7v7m0-7L10 14M10 5H5v15h15v-5"/></svg></button></footer><div class="geometry-help"><p>کاشی‌کاری نیمه‌منتظم از چندضلعی‌های منتظم با ضلع‌های هم‌اندازه ساخته می‌شود. شکل‌ها بدون هم‌پوشانی یا فضای خالی صفحه را می‌پوشانند و ترتیب چندضلعی‌ها در اطراف هر رأس یکسان است. مجموع زاویه‌های هر رأس ۳۶۰ درجه است. هشت الگوی نیمه‌منتظم ارشمیدسی در این کارگاه آمده‌اند؛ سه کاشی‌کاری منتظم نیز وجود دارند.</p><p>عددهای زیر هر نمونه تعداد ضلع‌های چندضلعی‌ها را به ترتیب دور یک رأس نشان می‌دهند. برای ساخت طرح، الگو را انتخاب کنید، اندازه و چرخش و ضخامت خطوط را تغییر دهید و با لمس هر کاشی رنگ آن را عوض کنید. با کشیدن بوم جابه‌جا شوید و با دو انگشت بزرگ‌نمایی کنید.</p><p>نقوش هندسی در معماری و هنر ایران، از جمله آثار دوره هخامنشی و دوره‌های بعد، سابقه دارند. این هشت شبکه یک دسته‌بندی ریاضی هستند و لزوماً همه به آن دوره تعلق ندارند.</p></div></div>
+
 </section>
 </main>
+ <div id="details-panel" hidden><div class="inspector" aria-live="polite"><div class="inspector-title"><div><span class="eyebrow">در این نقطه چه می‌گذرد؟</span><h2 id="pattern-name">مربع و هشت‌ضلعی</h2></div></div><div class="vertex-content"><div id="vertex-chips" class="vertex-chips" dir="ltr"></div><div class="angle-result"><div id="equation" dir="ltr"></div><strong dir="ltr">= 360° <span>✓</span></strong></div></div><p id="vertex-description">یک مربع و دو هشت‌ضلعی، بدون فاصله، یک دور کامل را می‌پوشانند.</p></div>
+ <footer class="canvas-footer"><span id="pattern-code" dir="ltr">4.8.8</span><span>بکش برای جابه‌جایی · لمس برای انتخاب</span><button id="share" class="text-button" title="آدرسی برای بازکردن دوبارهٔ همین الگو، رنگ‌ها و اندازه">کپی لینک این طرح <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M13 4h7v7m0-7L10 14M10 5H5v15h15v-5"/></svg></button></footer><div class="geometry-help"><p>کاشی‌کاری نیمه‌منتظم از چندضلعی‌های منتظم با ضلع‌های هم‌اندازه ساخته می‌شود. شکل‌ها بدون هم‌پوشانی یا فضای خالی صفحه را می‌پوشانند و ترتیب چندضلعی‌ها در اطراف هر رأس یکسان است. مجموع زاویه‌های هر رأس ۳۶۰ درجه است. هشت الگوی نیمه‌منتظم ارشمیدسی در این کارگاه آمده‌اند؛ سه کاشی‌کاری منتظم نیز وجود دارند.</p><p>عددهای زیر هر نمونه تعداد ضلع‌های چندضلعی‌ها را به ترتیب دور یک رأس نشان می‌دهند. برای ساخت طرح، الگو را انتخاب کنید، اندازه و چرخش و ضخامت خطوط را تغییر دهید و با لمس هر کاشی رنگ آن را عوض کنید. با کشیدن بوم جابه‌جا شوید و با دو انگشت بزرگ‌نمایی کنید.</p><p>نقوش هندسی در معماری و هنر ایران، از جمله آثار دوره هخامنشی و دوره‌های بعد، سابقه دارند. این هشت شبکه یک دسته‌بندی ریاضی هستند و لزوماً همه به آن دوره تعلق ندارند.</p></div></div>
 
 <dialog id="export-dialog" aria-labelledby="export-title">
  <div class="dialog-head"><div><span class="eyebrow">طرح تو، با اندازهٔ دلخواه</span><h2 id="export-title">خروجی گرفتن از طرح</h2></div><button id="close-export" class="icon-button" aria-label="بستن پنجرهٔ خروجی">×</button></div>
@@ -50,5 +51,5 @@
  <p class="export-note">اگر دانلود در نمایشگر داخل برنامه شروع نشد، «باز کردن فایل» را بزن؛ برای PNG و JPEG می‌توانی روی تصویر نگه داری و گزینهٔ ذخیره را انتخاب کنی. گزینه‌های ذخیره به مرورگرت بستگی دارند.</p>
 </dialog>
 <div class="toast" id="toast" role="status"></div>
-<script src="app.js" type="module"></script>
+<script src="app.js?v=8" type="module"></script>
 </body></html>

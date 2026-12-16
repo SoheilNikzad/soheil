@@ -69,7 +69,7 @@ $('canvas').addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId)||!g
 $('canvas').addEventListener('pointerup',e=>{if(!gesture)return;const wasMoved=gesture.moved;pointers.delete(e.pointerId);if(!wasMoved){const p=worldPoint(e),pos=[p.x,p.y];if(mode==='explore'){selected=nearestVertex(data[state.pattern],pos);inspect();}else{const t=nearby(data[state.pattern],pos).find(t=>inside(pos,t.polygon));if(t){const colors=palettes[state.palette].swatches||palettes[state.palette].colors,current=state.paint[paintKey(t.id)]||color(t.polygon.length);state.paint[paintKey(t.id)]=colors[(colors.indexOf(current)+1)%colors.length];render();save();}}}if(pointers.size===0){gesture=null;save();}else gesture={pinch:true,moved:true};});
 $('canvas').addEventListener('pointercancel',()=>{pointers.clear();gesture=null;});
 ['size','rotation','stroke'].forEach(id=>$(id).oninput=()=>{state[id]=Number($(id).value);if(id==='stroke')render();else{transform();inspect();}save();});
-$('details-toggle').onclick=()=>{const p=$('details-panel'),open=p.hidden;p.hidden=!open;$('details-toggle').setAttribute('aria-expanded',String(open));};
+$('details-toggle').onclick=()=>{const p=$('details-panel'),open=p.hidden,y=window.scrollY;p.hidden=!open;$('details-toggle').setAttribute('aria-expanded',String(open));if(open)requestAnimationFrame(()=>window.scrollTo(0,y));};
 $('explore').onclick=()=>setMode('explore');$('paint').onclick=()=>setMode('paint');
 
 function zoom(d){state.size=Math.max(20,Math.min(400,state.size+d));$('size').value=state.size;transform();inspect();save();}
