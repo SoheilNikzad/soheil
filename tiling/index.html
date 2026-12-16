@@ -16,14 +16,17 @@
 <main class="workspace">
 <aside class="sidebar" aria-label="ابزار طراحی">
  <div class="section-head"><div><span class="eyebrow">از یک قاعده، هزار نقش</span><h1>نقش خودت را پیدا کن.</h1></div></div>
- <div class="section-title"><h2>شبکهٔ هندسی</h2><span>۸ الگوی نیمه‌منتظم</span></div>
+ <div class="pattern-tools"><div class="section-title"><h2>شبکهٔ هندسی</h2><span>۸ الگوی نیمه‌منتظم</span></div>
  <div class="patterns" id="patterns" aria-label="انتخاب الگو"></div>
- <div class="settings-head"><h2>رنگ و ساختار</h2><button id="reset" class="text-button">بازنشانی</button></div>
+ </div>
+ <div class="color-tools"><div class="settings-head"><h2>رنگ و ساختار</h2><button id="reset" class="text-button">بازنشانی</button></div>
  <div class="palette-list" id="palettes" aria-label="ترکیب رنگ"></div>
  <div id="custom-colors" class="custom-colors"></div>
- <div class="slider-row"><label for="size">اندازهٔ نقش</label><output id="size-out">۱۰۰٪</output></div><input id="size" type="range" min="20" max="400" value="100" aria-label="اندازهٔ نقش"><div class="range-hints"><span>۲۰٪</span><span>۴۰۰٪</span></div>
+ </div>
+ <div class="geometry-tools"><div class="slider-row"><label for="size">اندازهٔ نقش</label><output id="size-out">۱۰۰٪</output></div><input id="size" type="range" min="20" max="400" value="100" aria-label="اندازهٔ نقش"><div class="range-hints"><span>۲۰٪</span><span>۴۰۰٪</span></div>
  <div class="slider-row"><label for="rotation">چرخش شبکه</label><output id="rotation-out">۰°</output></div><input id="rotation" type="range" min="0" max="180" step="5" value="0" aria-label="چرخش شبکه">
  <div class="slider-row"><label for="stroke">ضخامت خط</label><output id="stroke-out">۱٫۲</output></div><input id="stroke" type="range" min="0" max="3" step="0.2" value="1.2" aria-label="ضخامت خط">
+ </div>
  <p class="sidebar-foot">هندسه را بساز. نظم را کشف کن.</p>
 </aside>
 <section class="canvas-area" aria-label="بوم تعاملی">
