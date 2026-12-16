@@ -73,7 +73,7 @@ $('explore').onclick=()=>setMode('explore');$('paint').onclick=()=>setMode('pain
 $('next-vertex').onclick=()=>{const p=selected?.point||[0,0];selected=nearestVertex(data[state.pattern],[p[0]+1,p[1]+.3]);const r=state.rotation*Math.PI/180,z=state.size/100,pt=selected.point;if(Math.abs((pt[0]*Math.cos(r)-pt[1]*Math.sin(r))*z)>3||Math.abs((pt[0]*Math.sin(r)+pt[1]*Math.cos(r))*z)>4)selected=nearestVertex(data[state.pattern],[0,0]);setMode('explore');};
 function zoom(d){state.size=Math.max(20,Math.min(400,state.size+d));$('size').value=state.size;transform();inspect();save();}
 $('zoom-in').onclick=()=>zoom(10);$('zoom-out').onclick=()=>zoom(-10);
-$('reset').onclick=()=>{const pattern=state.pattern;state={...fresh(),pattern};pan=[0,0];build();save();toast('تنظیمات نقش بازنشانی شد.');};
+$('reset').onclick=()=>{state.palette=0;state.colors={};state.paint={};gallery();controls();render();save();toast('رنگ‌ها به حالت پیش‌فرض برگشتند.');};
 function exportSvg(w,h){
  const copy=$('canvas').cloneNode(true);copy.querySelector('#selection').remove();copy.setAttribute('xmlns',NS);copy.setAttribute('width',w);copy.setAttribute('height',h);copy.removeAttribute('id');copy.removeAttribute('role');copy.removeAttribute('aria-label');copy.querySelectorAll('[data-tile]').forEach(e=>e.removeAttribute('data-tile'));
  const ratio=w/h,view=ratio>18/14?[-9,-9/ratio,18,18/ratio]:[-7*ratio,-7,14*ratio,14];copy.setAttribute('viewBox',view.join(' '));copy.setAttribute('preserveAspectRatio','xMidYMid meet');const title=document.createElementNS(NS,'title');title.textContent='Tiling — '+meta[state.pattern][0];copy.prepend(title);return new XMLSerializer().serializeToString(copy);

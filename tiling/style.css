@@ -20,3 +20,6 @@ dialog{font:inherit;color:var(--ink);background:var(--paper);width:min(760px,cal
  .color-tools{order:4;border-top:1px solid var(--line);padding:12px 0}.inspector{order:5}.canvas-footer{order:6;padding-bottom:12px}
 }
 @media(max-width:700px) and (max-height:450px){.stage{height:110px}.patterns{grid-template-columns:repeat(8,minmax(0,1fr))}.pattern svg{height:24px}.geometry-tools input[type=range]{height:22px}}
+
+.topbar .export-icon{width:34px;height:34px;padding:0;justify-content:center;align-items:center;border-radius:7px}.topbar .export-icon svg{display:block}
+@media(max-width:700px){.color-tools{padding:5px 0}.color-tools .palette-list{margin:5px 0;gap:4px}.color-tools .palette{min-width:0;padding:3px}.color-tools .custom-colors{margin:3px 0;gap:8px;flex-wrap:wrap}.color-tools .color-field input{width:21px;height:21px}.inspector{padding:7px 2px}.inspector .vertex-content{margin-top:5px;gap:4px;flex-direction:row;flex-wrap:wrap}.inspector .vertex-chip{height:28px;min-width:28px;padding:3px}.inspector .vertex-chip svg{width:16px;height:16px}.inspector p{margin-top:4px}.canvas-footer{padding:5px 0 8px}.topbar .export-icon{width:32px;height:32px}}
