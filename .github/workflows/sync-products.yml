@@ -1,0 +1,46 @@
+name: Review product publication updates
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 3 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: product-publication-review
+  cancel-in-progress: false
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare canonical public product sources and stage review
+        run: python3 .github/scripts/sync_products.py --stage | tee product-sync-report.txt
+      - name: Prepare review branch only when content changes
+        run: |
+          git add -A -- .github/product-sources.json
+          python3 -c 'import json,subprocess; m=json.load(open(".github/product-sources.json")); subprocess.run(["git","add","--",*[p["path"] for p in m["products"] if p["mode"]=="review-sync"]],check=True)'
+          if git diff --cached --quiet; then
+            echo "No product changes." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git diff --cached --check
+          digest=$(git diff --cached --binary | sha256sum | cut -c1-16)
+          branch="product-sync/$digest"
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null 2>&1; then
+            echo "Existing review branch: $branch" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Stage canonical product updates for review"
+          git push origin "HEAD:refs/heads/$branch"
+          echo "Review and open a pull request: https://github.com/$GITHUB_REPOSITORY/compare/main...$branch?expand=1" >> "$GITHUB_STEP_SUMMARY"
+      - name: Add comparison results
+        if: always()
+        run: |
+          if [ -f product-sync-report.txt ]; then
+            echo '### Product comparison' >> "$GITHUB_STEP_SUMMARY"
+            printf '\n%s\n' '~~~text' >> "$GITHUB_STEP_SUMMARY"
+            cat product-sync-report.txt >> "$GITHUB_STEP_SUMMARY"
+            printf '%s\n' '~~~' >> "$GITHUB_STEP_SUMMARY"
+          fi

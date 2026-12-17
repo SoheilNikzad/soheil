@@ -1,0 +1,330 @@
+{
+  "version": 1,
+  "products": [
+    {
+      "path": "accounting",
+      "repository": "OmegaShell/OmegaPhi",
+      "branch": "main",
+      "mode": "review-sync",
+      "source_commit_marker": false,
+      "baseline": {
+        "assets/index-BE2pZtFo.css": "cde0c5f7f69d2a7a73b73e7eeaa1b82e1c964a9ad0d8c7e38e110811ee7b9865",
+        "assets/index-CFEHgBO5.js": "27107fbe626b47f924342beba7fc6723d5a536afced1e7bb8bdd60331ed16675",
+        "fonts/1Pt_g8LJRfWJmhDAuUsSQamb1W0lwk4S4VrMPrQ.ttf": "9e526c661ee58581a44aea8c7c4dd3c87600d3cf491c89bfe269dd15775ccf5b",
+        "fonts/1Pt_g8LJRfWJmhDAuUsSQamb1W0lwk4S4WjMPrQ.ttf": "c5633dc8323c788158d456e461bacc78d251f713e33228527765a1f3fa84ec03",
+        "fonts/1Pt_g8LJRfWJmhDAuUsSQamb1W0lwk4S4Y_LPrQ.ttf": "990742fd8ec75da91f4eabcce954f36316de713e1ff0140eeefda0db1c44f91f",
+        "fonts/1Pt_g8LJRfWJmhDAuUsSQamb1W0lwk4S4bbLPrQ.ttf": "3f9fce2197b5dd79d13e4c3c1c49068e303798d98ff99ada055f5a6eaa34a5aa",
+        "fonts/Dxx78j6PP2D_kU2muijPEe1n2vVbfJRklVozORc.ttf": "17eeef398c3fba0f4e1ca63df880ce2c4d35e4a01d77c58213cc1197b8609b10",
+        "fonts/Dxx78j6PP2D_kU2muijPEe1n2vVbfJRklWgzORc.ttf": "7f3c44f0a0b45cd748519b2ad5729f8af5f7bf58dd48767c956d79f46611a3fb",
+        "fonts/Dxx78j6PP2D_kU2muijPEe1n2vVbfJRklY80ORc.ttf": "489c29f4ba685a8f4aeb3f15e66f51197362cc60ae96bc7cdaa8ea1a52d58235",
+        "fonts/Dxx78j6PP2D_kU2muijPEe1n2vVbfJRklbY0ORc.ttf": "592ee06087937cd8703af1ffa0fda1db26b15e327a45d855aa745ea92217bb5c",
+        "fonts/Dxx78j6PP2D_kU2muijPEe1n2vVbfJRkleg0ORc.ttf": "83af90d73619a6cbd22b8e35656fdf83744214ed073b5823835de2569cd10bad",
+        "fonts/Vazirmatn.ttf": "696249a2c74b39ffdef55de4df2809c5b639d3ff80d618d8160a095d2fd49dca",
+        "icon.svg": "1746348cf3f340532dfdc71eb17f9ad600ad638a1d50ae103537656295dad5c8",
+        "index.html": "1026752beb067e3a8168919b1c7d69112275c0fdad685a5a8e6694d4fc4aa580",
+        "manifest.webmanifest": "0dc1cb30e4228507091cfb1d4e0a8199347967acfadc0a9541b16cc29f7758c4"
+      }
+    },
+    {
+      "path": "metabank-demo",
+      "repository": "MetaBankMoney/metabank-demo",
+      "branch": "main",
+      "mode": "review-sync",
+      "source_commit_marker": false,
+      "baseline": {
+        "VERSION.json": "5f8668f7779beee4f3421def45303b14256a8c8952434ff63da98bce9da2127f",
+        "assets/deck-cover.png": "4f556bf4782e34a81febd42d15dfad0bd9f48fc1849b1ea2ce8a8a0a44276f59",
+        "assets/fonts/1Pt_g8LJRfWJmhDAuUsSQamb1W0lwk4S4VrMPrQ.ttf": "9e526c661ee58581a44aea8c7c4dd3c87600d3cf491c89bfe269dd15775ccf5b",
+        "assets/fonts/1Pt_g8LJRfWJmhDAuUsSQamb1W0lwk4S4WjMPrQ.ttf": "c5633dc8323c788158d456e461bacc78d251f713e33228527765a1f3fa84ec03",
+        "assets/fonts/1Pt_g8LJRfWJmhDAuUsSQamb1W0lwk4S4Y_LPrQ.ttf": "990742fd8ec75da91f4eabcce954f36316de713e1ff0140eeefda0db1c44f91f",
+        "assets/fonts/1Pt_g8LJRfWJmhDAuUsSQamb1W0lwk4S4bbLPrQ.ttf": "3f9fce2197b5dd79d13e4c3c1c49068e303798d98ff99ada055f5a6eaa34a5aa",
+        "assets/fonts/Dxx78j6PP2D_kU2muijPEe1n2vVbfJRklVozORc.ttf": "17eeef398c3fba0f4e1ca63df880ce2c4d35e4a01d77c58213cc1197b8609b10",
+        "assets/fonts/Dxx78j6PP2D_kU2muijPEe1n2vVbfJRklWgzORc.ttf": "7f3c44f0a0b45cd748519b2ad5729f8af5f7bf58dd48767c956d79f46611a3fb",
+        "assets/fonts/Dxx78j6PP2D_kU2muijPEe1n2vVbfJRklY80ORc.ttf": "489c29f4ba685a8f4aeb3f15e66f51197362cc60ae96bc7cdaa8ea1a52d58235",
+        "assets/fonts/Dxx78j6PP2D_kU2muijPEe1n2vVbfJRklbY0ORc.ttf": "592ee06087937cd8703af1ffa0fda1db26b15e327a45d855aa745ea92217bb5c",
+        "assets/fonts/Dxx78j6PP2D_kU2muijPEe1n2vVbfJRkleg0ORc.ttf": "83af90d73619a6cbd22b8e35656fdf83744214ed073b5823835de2569cd10bad",
+        "assets/icon-180.png": "8f3a6d154ed9e5ab04f1bbde377d5dc4d480b189260cc7364ffc2f3e00bbdce7",
+        "assets/icon-192.png": "b4ec2e6074dd6b931664e9c3f6ec5d354b4273dacc2a366371b27809a1e36d08",
+        "assets/icon-32.png": "a1b23fd153e455eade3f0b515a6322eada15d52df81c468ffee54bc753324f8d",
+        "assets/icon-512.png": "2dee369f3013034a07c567939deffbb06ab30ed05da8751e96a0cf15df655fca",
+        "css/fonts.css": "25bdebb3ca16790421f66a13af9f8e1606f057276279bd4cbb0ec26fa472ab20",
+        "css/styles.css": "b043041694cf19aa2138637cebbab30b705640d5de10b11ec1b434a4385c3321",
+        "css/v3.css": "608f7e261e24498236dcfc9e1532c6d476588910d4e16576432f09cc086603a9",
+        "index.html": "56e18d1cd00578e2bbaa13a514cbde4762ced0f3600b462ac225200b839da1c4",
+        "js/app.js": "f43f8464a8d7c90eeb329f7e033dd2e3e2368c1209b028ed581b7ea580a16ed5",
+        "js/data.js": "210dbdc7e0c0e32efd771e036ac1abed7fd7cd79b2da64c598b62c54df5f975b",
+        "manifest.webmanifest": "53f658b5ddeed8827fac095097e3b1c10290ae607f3b4d780a39f2320c5aa5eb",
+        "metabank-preview.html": "806690ed268e6c17d729b70a3e18322a791d3ca0a9203dd00321f9d510a03034"
+      }
+    },
+    {
+      "path": "explorer",
+      "repository": "RaakhNet/explorer",
+      "branch": "main",
+      "mode": "review-sync",
+      "source_commit_marker": false,
+      "baseline": {
+        "explorer.js": "378829cb87972d338d613b85ed0f2a7cc8c4228b5392021db7ec60776929886e",
+        "index.html": "156159743d3e025a7e6eb84b4c9639cfd93b9ee2d9998d67610feb7b09e6c89e"
+      }
+    },
+    {
+      "path": "ffn",
+      "repository": "RaakhNet/ffn",
+      "branch": "main",
+      "mode": "review-sync",
+      "source_commit_marker": true,
+      "baseline": {
+        "apple-touch-icon.png": "cbab8a6f41a879c556b6ebc5890de4e033f25e67cd8218f96aa85767a3809212",
+        "demo.html": "4e53f6dc34dc3152cf396553a819f2a8df58b212b0536cf789b8a6baec6471f9",
+        "favicon-16.png": "5756374e7ba1a69f90be27072c13d3da29ad28e4ad09ce49eb187fdc9fd7e9a4",
+        "favicon-32.png": "197681b7f24915944a3bc0467ffc44110cb312cee7c653c0f96a9b5a7b5343d5",
+        "favicon.ico": "81067796011c8d4744b3c970a26dbedf6b1cf494401275d6be5bde8ec6d056a9",
+        "favicon.svg": "7011f1bb40240d1e7177ff5d08f05a8e80cb08d56d6f5ff5232053115a62436a",
+        "ffn-day.svg": "7011f1bb40240d1e7177ff5d08f05a8e80cb08d56d6f5ff5232053115a62436a",
+        "ffn-night.svg": "ea76ae75737e8d9083f54af910e0a75cdc04f089c4fd62d63dd4f76aa6e5f3cf",
+        "fourier-01.html": "17586d329b68a79e77bc6e7aa335ae4ddbe98b6e6475a19e1bfa419dbbf34914",
+        "fourier-02.html": "acbf4de940b27f2a5e327e4b767a0e8321799a79a9dad204a38ed4ba83453453",
+        "icon-192.png": "a73c8450d6bd924d7ee8a9a6f410a4da757b9f7d02b3c0f13051cf09ed2ae885",
+        "icon-512.png": "e3bba692fb74dd7294a8d81a9c299e302bb2f46b1ae8957081bbcf7c666d6e18",
+        "index.html": "aa7f917ffecf3ebb36931e9c75457d79a1f89b03e7bbebb7c5c16124860674a7",
+        "manifest.webmanifest": "fb67440d5db10079c8853dfcedbcda4edac2afaf42a7c486d544c3938e236915",
+        "raakh.svg": "cfe44812483f3a5cf22e45d7b93aeeb420e3073390fc89d9e0d3936ef9ba51c4",
+        "research.html": "3c1712dff33a670ef141d5a2f3f0b904498f1d70ecaef176e29dd364663c7392",
+        "riemann.html": "cef279d2c6390f35511e99faf15291e282f44d2b70964a6a13ae2ba01df1ac72",
+        "tsp-mining.html": "715fd03a7d1f4891cbd7be2709931411ca7517541f8bd30f95e1f0937270d16b",
+        "workspace.html": "919c98b0ee1f5bd4e3962c7f5ce097d89d2dc35d21f5d77c885e607ca8daa348"
+      }
+    },
+    {
+      "path": "ffn-hrm",
+      "repository": "RaakhNet/ffn",
+      "branch": "main",
+      "mode": "hold",
+      "source_commit_marker": false
+    },
+    {
+      "path": "raakhnet",
+      "repository": "RaakhNet/website",
+      "branch": "main",
+      "mode": "review-sync",
+      "source_commit_marker": true,
+      "baseline": {
+        "apple-touch-icon.png": "0c464b62fb7cc3b4ecbb4aaad53f9548bad89d5c0cf18047c2603700b251e035",
+        "favicon-16.png": "c2c625afa678ef70d774be97add307521c6550d20b4409feb35535b4533225c9",
+        "favicon-32.png": "9b1221aabcbc501581a67781cc946a8523e4db3d43ecdd17a84d6956faceb4ab",
+        "favicon.ico": "248f80def2e163c9fd3b56b7c33a472d8ad093ec46e896fa682f15083876e13e",
+        "favicon.svg": "f775b4aef8fbb3276718cb6825d85f5ad04382bb2468c00e80e91faf0022a17e",
+        "ffn-day.svg": "7011f1bb40240d1e7177ff5d08f05a8e80cb08d56d6f5ff5232053115a62436a",
+        "ffn-night.svg": "ea76ae75737e8d9083f54af910e0a75cdc04f089c4fd62d63dd4f76aa6e5f3cf",
+        "ffn.svg": "7011f1bb40240d1e7177ff5d08f05a8e80cb08d56d6f5ff5232053115a62436a",
+        "icon-192.png": "45f648ff98cbdce3a596b4f157df909bb445e8326bc178981440d8e8ceab494a",
+        "icon-512.png": "ec9cf9afc880d12ff11d800e6f59f60f6ec4adc2480d0c738a00c9c0ad054d74",
+        "index.html": "cdbc6e5aa90df67245043570d1f620e476c417cffd96a9b44c66e3201d60945d",
+        "manifest.webmanifest": "68fbe3c8df1f6ba9b60c9353d3d6624b15fb5de3e4f59f3778b6d7ccca8a1287",
+        "raakh.svg": "cfe44812483f3a5cf22e45d7b93aeeb420e3073390fc89d9e0d3936ef9ba51c4"
+      }
+    },
+    {
+      "path": "scf",
+      "repository": "RaakhNet/scf",
+      "branch": "main",
+      "mode": "review-sync",
+      "source_commit_marker": true,
+      "baseline": {
+        "apple-touch-icon.png": "cbab8a6f41a879c556b6ebc5890de4e033f25e67cd8218f96aa85767a3809212",
+        "favicon-16.png": "5756374e7ba1a69f90be27072c13d3da29ad28e4ad09ce49eb187fdc9fd7e9a4",
+        "favicon-32.png": "197681b7f24915944a3bc0467ffc44110cb312cee7c653c0f96a9b5a7b5343d5",
+        "favicon.ico": "81067796011c8d4744b3c970a26dbedf6b1cf494401275d6be5bde8ec6d056a9",
+        "favicon.svg": "7011f1bb40240d1e7177ff5d08f05a8e80cb08d56d6f5ff5232053115a62436a",
+        "ffn-day.svg": "7011f1bb40240d1e7177ff5d08f05a8e80cb08d56d6f5ff5232053115a62436a",
+        "ffn-night.svg": "ea76ae75737e8d9083f54af910e0a75cdc04f089c4fd62d63dd4f76aa6e5f3cf",
+        "ffn.svg": "7011f1bb40240d1e7177ff5d08f05a8e80cb08d56d6f5ff5232053115a62436a",
+        "icon-192.png": "a73c8450d6bd924d7ee8a9a6f410a4da757b9f7d02b3c0f13051cf09ed2ae885",
+        "icon-512.png": "e3bba692fb74dd7294a8d81a9c299e302bb2f46b1ae8957081bbcf7c666d6e18",
+        "index.html": "0519c037885b3009902b59a1c423ccec114cd74c14ca71bb417304e081cb118d",
+        "manifest.webmanifest": "21b0fb37964ba17abef5fd93b356d1b5d6c281bca5cf1b819fd701d6d6a9a82a",
+        "raakh.svg": "cfe44812483f3a5cf22e45d7b93aeeb420e3073390fc89d9e0d3936ef9ba51c4"
+      }
+    },
+    {
+      "path": "cmx",
+      "repository": "RJKit/RJ-CMX",
+      "branch": "main",
+      "mode": "review-sync",
+      "source_commit_marker": false,
+      "baseline": {
+        "index.html": "1595084310dc43b91bb36e4a017bdaf81f4e41f8dfcfe3bf8d57503b352b4a8a"
+      }
+    },
+    {
+      "path": "tiling",
+      "repository": "RJKit/RJ-TIL",
+      "branch": "main",
+      "mode": "review-sync",
+      "source_commit_marker": false,
+      "baseline": {
+        "app.js": "a88a0d1ac898855e2503a7bfd306f6dcebf139b61ee6f6a9fbd7b27f7d05bf2b",
+        "export.js": "ce14b0d66988457f517eed494754c47e1168f80be7dd84458638a62a956f8d68",
+        "font.css": "536a39c6fce975b020b3edb45b0e280a1ef4eb75efa0d0dd842a9ba9641a3a71",
+        "fonts/comfortaa-OFL.txt": "bc85bae0b512b799bbfb2b916e4d0a34cfd963d09778cd783e248b479e67760a",
+        "fonts/font-0.ttf": "c5633dc8323c788158d456e461bacc78d251f713e33228527765a1f3fa84ec03",
+        "fonts/font-1.ttf": "3f9fce2197b5dd79d13e4c3c1c49068e303798d98ff99ada055f5a6eaa34a5aa",
+        "fonts/font-2.ttf": "7f3c44f0a0b45cd748519b2ad5729f8af5f7bf58dd48767c956d79f46611a3fb",
+        "fonts/font-3.ttf": "17eeef398c3fba0f4e1ca63df880ce2c4d35e4a01d77c58213cc1197b8609b10",
+        "fonts/font-4.ttf": "592ee06087937cd8703af1ffa0fda1db26b15e327a45d855aa745ea92217bb5c",
+        "fonts/font-5.ttf": "489c29f4ba685a8f4aeb3f15e66f51197362cc60ae96bc7cdaa8ea1a52d58235",
+        "fonts/vazirmatn-OFL.txt": "17e355067c8284f47743a1ee3b1ef7ff684ff0601eda357f9353b10b3016ab31",
+        "geometry.js": "515d81161a539c46cba7da5ef9a0991cf11b271e749795f20cc3dfeb9167d364",
+        "icon.svg": "226cbed3425cce7a27bb94f83d4a7439cf98b69ae4f8fef51945897dc7419b24",
+        "index.html": "bd5c6721bbd16916304c24cdfeac825e6c3ee18275484723bf535562f8de88cc",
+        "periodic.json": "2346ccf7e351321e036742bf508d0d208b8864cd05ba257d72c286aa8e97a5bc",
+        "style.css": "dc7037b173f9a0b211607d46dec6ea94e644dd6deec8b64018b945754273faaf",
+        "tilings.json": "b9fa04073d0a7e95acc88a8d9560f892d2a8376671c69a2b42c16ea6c8f2e692"
+      }
+    },
+    {
+      "path": "time",
+      "repository": "TheTokenomist/time",
+      "branch": "main",
+      "mode": "review-sync",
+      "source_commit_marker": false,
+      "baseline": {
+        "availability.css": "8e3844df40cb07d8439c22e150b0e4e195629c77617295cd78cea413151f763b",
+        "availability.js": "3e3e6bc22aa4669f65a59596ef79f035028b9d56ecf0e1bd514658a2733a1586",
+        "calendars.js": "75a4e5c2f1fee76375be2986fdf4b8dce6a709907f8fb5eb23703c2e9d5d869a",
+        "index.html": "0d7b423d917b4fc0e10db36c9e6d86857b28c6d93e91a48712b46920dbf653fe",
+        "page.js": "f60cd73225baa3ea2d566fdcca25c0ffcd5dfb881a0c1658b54a7c91a7695d56",
+        "theme.js": "bcf345fa40428d4dc22b3fbf9d4028011eac89c5cdbb93cda1567660ddc61825",
+        "time.css": "1c34b1e58eecaf307e83c07cc1cb4ce35a38971212d36cc95a89a30de1780427",
+        "timestamp.js": "3e33d6efe0e53c6b1b54857b89428bc6cca1769a539e3a90f063d7051bbac59f",
+        "widget.css": "1fd9981dc22746da428aa8e8342c066acc944dffa24fa00026adda42638c442b",
+        "widget.js": "45cef7642f6fdfe8cb55d1abfe554a9e414634ff94214d792442a01a11592aca"
+      }
+    },
+    {
+      "path": "trading-lab",
+      "repository": "MoneyLab-Finance/trading-lab",
+      "branch": "main",
+      "mode": "review-sync",
+      "source_commit_marker": false,
+      "baseline": {
+        "index.html": "2f5597b9967dc7d6b04f5625544da564318c46e91ce156b9af6fdf2ab3e8daad"
+      }
+    },
+    {
+      "path": "hashlab",
+      "repository": "MoneyLab-Finance/hashlab",
+      "branch": "main",
+      "mode": "review-sync",
+      "source_commit_marker": false,
+      "baseline": {
+        "index.html": "ee3c8f30110d096ca36a01da6dfb3f382285f5de157e3ea2d96db7489fb625b6"
+      }
+    },
+    {
+      "path": "seedkit",
+      "repository": "MoneyLab-Finance/seedkit",
+      "branch": "main",
+      "mode": "review-sync",
+      "source_commit_marker": false,
+      "baseline": {
+        "app.js": "a014d10cf146c605805da57dcef85a99aaefcf294da1aa1c16d531a431097608",
+        "index.html": "15285d334120a23e108f51aa8237c635597c8bd771099895cbccf8f740ca9550",
+        "style.css": "4c4c41c53593c9d425ecdf333168b3ba85aafb242ed56714c09631665dbfef36"
+      }
+    },
+    {
+      "path": "p2pdex",
+      "repository": "MoneyLab-Finance/p2pdex",
+      "branch": "main",
+      "mode": "review-sync",
+      "source_commit_marker": false,
+      "baseline": {
+        "index.html": "5d689f06d2b66cf903ab2784eb9b069e263f825b8c33103859ac00531ee19b3b",
+        "p2pdex_abi.json": "52da8ae18a7a221e5c85eeba58d6a7d081041dd81296f1f3bf68d433072a7d3b"
+      }
+    },
+    {
+      "path": "tokenshop",
+      "repository": "MoneyLab-Finance/tokenshop",
+      "branch": "main",
+      "mode": "review-sync",
+      "source_commit_marker": false,
+      "baseline": {
+        "index.html": "a82a758c0d67c8569d62a73000cbbb0c6a35d917890f48c262e107330645fcee",
+        "main.js": "b879c86927fecf6db34a83995a2b80748d4710b0756b82665e4a0ccab2f757e0"
+      }
+    },
+    {
+      "path": "nftshop",
+      "repository": "MoneyLab-Finance/nftshop",
+      "branch": "main",
+      "mode": "review-sync",
+      "source_commit_marker": false,
+      "baseline": {
+        "index.html": "c5ab8875b33869edfe477b745f20984d3dccb136d1060cd12686c4759d4a0964",
+        "main.js": "0121e8d506bfc90602f060b72c789d10fb69f3381d93f6a7b0ad08a9afa71e7d"
+      }
+    },
+    {
+      "path": "moneylab",
+      "repository": "MoneyLab-Finance/moneylab",
+      "branch": "main",
+      "mode": "review-sync",
+      "source_commit_marker": false,
+      "baseline": {
+        "index.html": "d6a01e4eebf81f00ed052372bfc0b7695299caa8d472428b8ebad78f14925414"
+      }
+    },
+    {
+      "path": "steellet",
+      "repository": "MoneyLab-Finance/steellet",
+      "branch": "main",
+      "mode": "hold",
+      "source_commit_marker": false
+    },
+    {
+      "path": "wesee",
+      "repository": "MoneyLab-Finance/wesee",
+      "branch": "main",
+      "mode": "hold",
+      "source_commit_marker": false
+    },
+    {
+      "path": "wevm",
+      "repository": "MoneyLab-Finance/wevm",
+      "branch": "main",
+      "mode": "hold",
+      "source_commit_marker": false
+    },
+    {
+      "path": "tokenfactory",
+      "repository": null,
+      "branch": null,
+      "mode": "private-hold",
+      "source_commit_marker": false
+    },
+    {
+      "path": "cid",
+      "repository": "CIDChat/cid",
+      "branch": "main",
+      "mode": "hold",
+      "source_commit_marker": false
+    },
+    {
+      "path": "cidui",
+      "repository": "CIDChat/cid",
+      "branch": "main",
+      "mode": "hold",
+      "source_commit_marker": false
+    },
+    {
+      "path": "raakh",
+      "repository": null,
+      "branch": null,
+      "mode": "private-hold",
+      "source_commit_marker": false
+    }
+  ]
+}
