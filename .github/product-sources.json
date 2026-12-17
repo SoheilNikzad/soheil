@@ -5,7 +5,7 @@
       "path": "accounting",
       "repository": "OmegaShell/OmegaPhi",
       "branch": "main",
-      "mode": "review-sync",
+      "mode": "hold",
       "source_commit_marker": false,
       "baseline": {
         "assets/index-BE2pZtFo.css": "cde0c5f7f69d2a7a73b73e7eeaa1b82e1c964a9ad0d8c7e38e110811ee7b9865",
@@ -23,7 +23,8 @@
         "icon.svg": "1746348cf3f340532dfdc71eb17f9ad600ad638a1d50ae103537656295dad5c8",
         "index.html": "1026752beb067e3a8168919b1c7d69112275c0fdad685a5a8e6694d4fc4aa580",
         "manifest.webmanifest": "0dc1cb30e4228507091cfb1d4e0a8199347967acfadc0a9541b16cc29f7758c4"
-      }
+      },
+      "reason": "Public Google API key alert; verify key restrictions before enabling sync."
     },
     {
       "path": "metabank-demo",

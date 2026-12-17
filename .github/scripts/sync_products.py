@@ -80,7 +80,7 @@ def main():
                 if not changed:
                     print(f'{path}: current ({len(new)} files)');continue
                 # Block common credential formats before staging, never log matched values.
-                patterns=[rb'-----BEGIN [A-Z ]*PRIVATE KEY-----',rb'gh[pousr]_[A-Za-z0-9]{30,}',rb'github_pat_[A-Za-z0-9_]{40,}',rb'AKIA[A-Z0-9]{16}',rb'sk-(?:proj-)?[A-Za-z0-9_-]{32,}']
+                patterns=[rb'-----BEGIN [A-Z ]*PRIVATE KEY-----',rb'gh[pousr]_[A-Za-z0-9]{30,}',rb'github_pat_[A-Za-z0-9_]{40,}',rb'AKIA[A-Z0-9]{16}',rb'AIza[A-Za-z0-9_-]{35}',rb'sk-(?:proj-)?[A-Za-z0-9_-]{32,}']
                 if any(re.search(p,remote[f]) for f in changed for p in patterns):
                     raise ValueError('possible credential in changed source; manual inspection required')
                 if args.stage:

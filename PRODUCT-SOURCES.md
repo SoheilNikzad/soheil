@@ -11,7 +11,7 @@ Review branch changes before merging into main. The existing Pages deployment an
 Open the [product-source manifest](.github/product-sources.json) and [Actions workflow](.github/workflows/sync-products.yml) to see the current mapping and results.
 
 ## Source ownership
-- `/accounting/` — [OmegaShell/OmegaPhi](https://github.com/OmegaShell/OmegaPhi) (review-sync)
+- `/accounting/` — [OmegaShell/OmegaPhi](https://github.com/OmegaShell/OmegaPhi) (hold pending Google API key review)
 - `/metabank-demo/` — [MetaBankMoney/metabank-demo](https://github.com/MetaBankMoney/metabank-demo) (review-sync)
 - `/explorer/` — [RaakhNet/explorer](https://github.com/RaakhNet/explorer) (review-sync)
 - `/ffn/` — [RaakhNet/ffn](https://github.com/RaakhNet/ffn) (review-sync)
