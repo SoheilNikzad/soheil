@@ -98,13 +98,6 @@
       }
     },
     {
-      "path": "ffn-hrm",
-      "repository": "RaakhNet/ffn",
-      "branch": "main",
-      "mode": "hold",
-      "source_commit_marker": false
-    },
-    {
       "path": "raakhnet",
       "repository": "RaakhNet/website",
       "branch": "main",
@@ -296,8 +289,11 @@
       "path": "wevm",
       "repository": "MoneyLab-Finance/wevm",
       "branch": "main",
-      "mode": "hold",
-      "source_commit_marker": false
+      "mode": "review-sync",
+      "source_commit_marker": false,
+      "baseline": {
+        "index.html": "cfd20b824dad47752f90545ffc04a4f245568d3e90daae9bc28c1f75c992fa64"
+      }
     },
     {
       "path": "tokenfactory",
@@ -308,13 +304,6 @@
     },
     {
       "path": "cid",
-      "repository": "CIDChat/cid",
-      "branch": "main",
-      "mode": "hold",
-      "source_commit_marker": false
-    },
-    {
-      "path": "cidui",
       "repository": "CIDChat/cid",
       "branch": "main",
       "mode": "hold",
