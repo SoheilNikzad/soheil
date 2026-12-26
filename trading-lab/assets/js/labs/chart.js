@@ -79,7 +79,7 @@ export function svgLineChart({series=[],xLabels=[],yLabel="",xLabel="",zones=[],
   for(const m of markers){
     if(!finite(m.y)||!finite(m.xIndex)||m.xIndex<0||m.xIndex>=n)continue;
     const x=X(m.xIndex),y=Y(m.y);
-    s+='<circle cx="'+x+'" cy="'+y+'" r="4" fill="'+color(m.color,"var(--warn)")+'"/>'+text(Math.min(W-R,Math.max(L,x)),Math.max(T+10,y-9),m.label,x>W/2?"end":"start");
+    s+='<circle cx="'+x+'" cy="'+y+'" r="4.5" fill="'+color(m.color,"var(--warn)")+'" stroke="var(--panel)" stroke-width="1.5"/>'+'<text x="'+Math.min(W-R,Math.max(L,x))+'" y="'+Math.max(T+12,y-11)+'" text-anchor="'+(x>W/2?"end":"start")+'" fill="var(--ink)" font-size="11.5" font-weight="700" paint-order="stroke" stroke="var(--panel)" stroke-width="4">'+label(m.label)+'</text>';
   }
   s+=ticks(xLabels.length?xLabels:Array.from({length:n},(_,i)=>i+1),X,bottom)+text((L+W-R)/2,H-8,xLabel);
   s+=legend(entries,H+12);

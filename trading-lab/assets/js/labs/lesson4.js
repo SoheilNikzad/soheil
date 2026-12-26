@@ -5,13 +5,13 @@ import { fa, esc, svgLineChart, svgBarChart, tableHTML } from "./chart.js";
 
 const kpi = items => `<div class="lab-kpis">${items.map(([l, v, cls]) => `<div class="kpi"><small>${esc(l)}</small><b class="${cls || ""}">${v}</b></div>`).join("")}</div>`;
 
-// lab-16: Mark-to-Market روزانه — تفکیک سود و زیان تحقق‌یافته و تحقق‌نیافته
+// lab-16: Mark-to-Market روزانه — تفکیک سود و زیان تحقق‌یافته و تحقق‌نیافته با داستان زنده
 function lab16(stage) {
   const prices = [100, 104, 98, 92, 90, 95, 103, 97, 94, 106];
   stage.innerHTML = `
     <div class="controls">
-      <label>تعداد واحد خریداری‌شده در قیمت ۱۰۰ <output data-o="qty">۶</output><input data-i="qty" type="range" min="2" max="12" value="6"></label>
-      <label>روز فروش جزئی <output data-o="day">۵</output> (قیمت ${fa(prices[4])})<input data-i="day" type="range" min="2" max="9" value="5"></label>
+      <label>تعداد واحد خریداری‌شده در روز ۱ (قیمت ۱۰۰) <output data-o="qty">۶</output><input data-i="qty" type="range" min="2" max="12" value="6"></label>
+      <label>در کدام روز بخشی از دارایی را بفروشی؟ <output data-o="day">روز ۵ (قیمت ۹۰)</output><input data-i="day" type="range" min="2" max="9" value="5"></label>
       <label>تعداد واحد فروخته‌شده در آن روز <output data-o="sell">۲</output><input data-i="sell" type="range" min="0" max="6" value="2"></label>
     </div>
     <div data-role="out"></div>`;
@@ -22,34 +22,46 @@ function lab16(stage) {
     sellEl.max = String(qty);
     if (+sellEl.value > qty) sellEl.value = String(qty);
     const sold = +sellEl.value;
-    stage.querySelector('[data-o="qty"]').textContent = fa(qty);
-    stage.querySelector('[data-o="day"]').textContent = fa(sellDay);
-    stage.querySelector('[data-o="sell"]').textContent = fa(sold);
     const entry = 100, sellPrice = prices[sellDay - 1], endPrice = prices.at(-1);
+    stage.querySelector('[data-o="qty"]').textContent = `${fa(qty)} واحد`;
+    stage.querySelector('[data-o="day"]').textContent = `روز ${fa(sellDay)} (قیمت ${fa(sellPrice)})`;
+    stage.querySelector('[data-o="sell"]').textContent = `${fa(sold)} واحد`;
     const realized = sold * (sellPrice - entry);
     const rem = qty - sold;
     const unrealized = rem * (endPrice - entry);
+    const cashInHand = sold * sellPrice;
+    const endTotal = cashInHand + rem * endPrice;
     const eq = prices.map((p, idx) => {
       const d = idx + 1;
       if (d < sellDay) return qty * p;
-      return sold * sellPrice + rem * p;
+      return cashInHand + rem * p;
     });
+    const signed = n => (n > 0 ? "+" : "") + fa(n);
+    const story = sold > 0
+      ? `<b>داستان این نمودار:</b> روز ۱ تعداد <b>${fa(qty)}</b> واحد در قیمت ۱۰۰ خریدی (پول اولیه: <b>${fa(qty * entry)}</b>). در <b>روز ${fa(sellDay)}</b> (قیمت <b>${fa(sellPrice)}</b>)، تعداد <b>${fa(sold)}</b> واحد را فروختی؛ <b>${fa(cashInHand)}</b> واحد نقد شد و نتیجهٔ قطعی (تحقق‌یافته) آن <b>${signed(realized)}</b> ثبت شد. در <b>روز ۱۰</b> (قیمت <b>${fa(endPrice)}</b>)، برای <b>${fa(rem)}</b> واحد باقی‌مانده سود/زیان روی کاغذ (تحقق‌نیافته) برابر <b>${signed(unrealized)}</b> است؛ پس ارزش کل روز (نقد + دارایی) شده <b>${fa(endTotal)}</b>.`
+      : `<b>داستان این نمودار:</b> روز ۱ تعداد <b>${fa(qty)}</b> واحد در قیمت ۱۰۰ خریدی (پول اولیه: <b>${fa(qty * entry)}</b>) و تا روز ۱۰ هیچ فروشی انجام ندادی؛ بنابراین سود/زیان قطعی صفر است و کل تغییر ارزش (<b>${signed(unrealized)}</b>) روی کاغذ (تحقق‌نیافته) است.`;
+
     stage.querySelector('[data-role="out"]').innerHTML =
       kpi([
-        ["ارزش اولیه خرید", fa(qty * entry)],
-        ["سود/زیان تحقق‌یافته (روز " + fa(sellDay) + ")", fa(realized), realized >= 0 ? "lab-good" : "lab-bad"],
-        ["سود/زیان تحقق‌نیافته (روز ۱۰)", fa(unrealized), unrealized >= 0 ? "lab-good" : "lab-bad"],
-        ["سود یا زیان واقعی کل (نقد + باز)", fa(realized + unrealized), realized + unrealized >= 0 ? "lab-good" : "lab-bad"]
+        ["پول اولیه خرید (روز ۱)", fa(qty * entry)],
+        [`سود/زیان قطعی (فروش روز ${fa(sellDay)})`, signed(realized), realized > 0 ? "lab-good" : realized < 0 ? "lab-bad" : ""],
+        ["سود/زیان روی کاغذ (روز ۱۰)", signed(unrealized), unrealized > 0 ? "lab-good" : unrealized < 0 ? "lab-bad" : ""],
+        ["جمع کل سود/زیان (نقد + باز)", signed(realized + unrealized), realized + unrealized >= 0 ? "lab-good" : "lab-bad"]
       ]) +
       `<div class="svg-wrap">${svgLineChart({
         series: [
-          { name: "ارزش Mark-to-Market کل", values: eq, color: "var(--brand)" },
+          { name: "ارزش روزانه کل (نقد + دارایی)", values: eq, color: "var(--brand)" },
           { name: "پول اولیه خرید", values: prices.map(() => qty * entry), color: "var(--muted)", dashed: true }
         ],
         xLabels: prices.map((_, i) => `روز ${fa(i + 1)}`),
-        yLabel: "ارزش (واحد)",
+        yLabel: "ارزش کل (واحد)",
         markers: sold > 0 ? [{ xIndex: sellDay - 1, y: eq[sellDay - 1], label: `فروش ${fa(sold)} در ${fa(sellPrice)}`, color: "var(--warn)" }] : []
-      })}</div>`;
+      })}</div>` +
+      `<p class="lab-note">${story}</p>` +
+      tableHTML(
+        ["روز", ...prices.map((_, i) => `روز ${fa(i + 1)}`)],
+        [["قیمت روز بازار", ...prices.map(p => fa(p))]]
+      );
   };
   stage.querySelectorAll("input").forEach(el => el.oninput = go);
   go();
