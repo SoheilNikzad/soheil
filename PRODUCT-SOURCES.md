@@ -20,7 +20,7 @@ Open the [product-source manifest](.github/product-sources.json) and [Actions wo
 - `/cmx/` — [RJKit/RJ-CMX](https://github.com/RJKit/RJ-CMX) (review-sync)
 - `/tiling/` — [RJKit/RJ-TIL](https://github.com/RJKit/RJ-TIL) (review-sync)
 - `/time/` — [TheTokenomist/time](https://github.com/TheTokenomist/time) (review-sync)
-- `/trading-lab/` — [MoneyLab-Finance/trading-lab](https://github.com/MoneyLab-Finance/trading-lab) (review-sync)
+- `/trading-lab/` — [MoneyLab-Finance/trading-lab](https://github.com/MoneyLab-Finance/trading-lab) (hold)
 - `/hashlab/` — [MoneyLab-Finance/hashlab](https://github.com/MoneyLab-Finance/hashlab) (review-sync)
 - `/seedkit/` — [MoneyLab-Finance/seedkit](https://github.com/MoneyLab-Finance/seedkit) (review-sync)
 - `/p2pdex/` — [MoneyLab-Finance/p2pdex](https://github.com/MoneyLab-Finance/p2pdex) (review-sync)

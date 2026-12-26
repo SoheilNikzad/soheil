@@ -200,7 +200,7 @@
       "path": "trading-lab",
       "repository": "MoneyLab-Finance/trading-lab",
       "branch": "main",
-      "mode": "review-sync",
+      "mode": "hold",
       "source_commit_marker": false,
       "baseline": {
         "index.html": "2f5597b9967dc7d6b04f5625544da564318c46e91ce156b9af6fdf2ab3e8daad"
