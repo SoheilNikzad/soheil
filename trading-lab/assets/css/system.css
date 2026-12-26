@@ -26,6 +26,10 @@ html,body{overflow-x:clip}
 .code-box{direction:ltr;text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86rem;min-height:110px}
 .controls select,.controls input[type=number],.controls input[type=text]{width:100%;max-width:100%;min-width:0;padding:.42rem .6rem;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink)}
 .svg-wrap{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px;margin-top:10px;overflow:hidden}
+.lab-legend{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;padding:8px 4px 2px;font-size:.82rem;color:var(--muted)}
+.lab-legend span{display:inline-flex;align-items:center;gap:6px}
+.swatch{display:inline-block;width:16px;height:3px;border-radius:2px}
+.swatch.dashed{height:0;border-top:2px dashed}
 .lab-stage table{min-width:0;font-size:.88rem}
 .lab-stage th,.lab-stage td{padding:6px 8px}
 @media(max-width:520px){.lab-card{padding:14px}.lab-stage{padding:12px}.controls,.lab-grid{grid-template-columns:1fr}}
