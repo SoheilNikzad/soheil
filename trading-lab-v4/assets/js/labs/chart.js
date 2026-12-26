@@ -39,7 +39,11 @@ function axes(lo,hi,Y,bottom,yLabel){
 }
 function ticks(labels,X,bottom){
   const n=labels.length, step=Math.max(1,Math.ceil(n/7));
-  return labels.map((v,i)=>i%step===0||i===n-1?text(X(i),bottom+17,v):"").join("");
+  let last=-999;
+  return labels.map((v,i)=>{
+    if(i%step===0||(i===n-1&&i-last>=step*0.6)){last=i;return text(X(i),bottom+17,v);}
+    return "";
+  }).join("");
 }
 function legend(entries,y){
   return entries.map((e,i)=>{
