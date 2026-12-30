@@ -2,15 +2,42 @@ const [fa,en,langs,mic,pick,audio,state,info,out,copy,clear]=['fa','en','langs',
 const root='https://dkaraush.github.io/tinyasr/', pending=new Map(), worker=new Worker('worker.js')
 let lang='fa',file,busy=false,rec,cacheOK=true,started=false
 const say=s=>state.textContent=s
-async function bytes(path){
+const help=document.querySelector('#help')
+function meter(path){
+ const name=path.split('/').pop().split('.')[0]
+ const box=document.createElement('div'),bar=document.createElement('progress'),label=document.createElement('span')
+ const title=({'fa':'فارسی','en-ru-uk':'English'})[name]||name
+ box.append(label,bar);document.querySelector('#meters').append(box)
+ bar.setAttribute('aria-label',title)
+ const show=(msg,n,total)=>{
+  label.textContent=title+' · '+msg
+  if(total&&n<=total){bar.max=total;bar.value=n}else bar.removeAttribute('value')
+ }
+ show('در انتظار دریافت…')
+ return {show,close:()=>box.remove()}
+}
+async function bytes(path,ui){
  const url=root+path
  let c,r
  try{c=await caches.open('soheil-port-assets-v1');r=await c.match(url)}catch{cacheOK=false}
  if(!r){
   r=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer'})
   if(!r.ok)throw Error(path+' '+r.status)
+  if(ui && r.body){
+   const total=Number(r.headers.get('content-length')),reader=r.body.getReader(),chunks=[]
+   let n=0
+   for(;;){
+    const {done,value}=await reader.read()
+    if(done)break
+    chunks.push(value);n+=value.length
+    ui.show((n/1e6).toFixed(2)+' مگابایت'+(total&&n<=total?' از '+(total/1e6).toFixed(2)+' · '+Math.floor(n*100/total)+'٪':''),n,total)
+   }
+   r=new Response(new Blob(chunks))
+  }
+  ui?.show('ذخیره‌سازی…')
   try{await c.put(url,r.clone())}catch{cacheOK=false}
  }
+ ui?.show('آماده‌سازی…')
  const b=await r.arrayBuffer()
  return new Uint8Array(b)[0]===31?new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer():b
 }
@@ -18,11 +45,11 @@ let resolveBoot,rejectBoot
 const boot=new Promise((ok,no)=>{resolveBoot=ok;rejectBoot=no})
 Promise.all([bytes('web/tinyasr.wasm'),bytes('models/silero_vad.onnx.gz')]).then(([wasm,vad])=>worker.postMessage({type:'init',threads:1,wasm,vad},[wasm,vad])).catch(rejectBoot)
 function load(name){
- if(!pending.has(name))pending.set(name,new Promise((ok,no)=>{
-  Promise.all([bytes('models/'+name+'.gz'),boot]).then(([buf])=>{
+ if(!pending.has(name)){const ui=meter(name);pending.set(name,new Promise((ok,no)=>{
+  Promise.all([bytes('models/'+name+'.gz',ui),boot]).then(([buf])=>{
    waiting.set(name,{ok,no});worker.postMessage({type:'model',file:name,buf},[buf])
   }).catch(no)
- }))
+ }).finally(ui.close))}
  return pending.get(name)
 }
 const waiting=new Map()
@@ -78,6 +105,7 @@ pick.onclick=()=>audio.click()
 audio.onchange=()=>{if(audio.files.length)convert(audio.files[0]);audio.value=''}
 mic.onclick=async()=>{
  if(rec){mic.disabled=true;rec.stop();return}
+ help.textContent='';mic.textContent='● شروع ضبط'
  lock(true);let stream
  try{
   stream=await navigator.mediaDevices.getUserMedia({audio:true})
@@ -89,7 +117,12 @@ mic.onclick=async()=>{
    mic.className='';mic.textContent='● شروع ضبط';convert(blob)
   }
   rec.start();mic.className='live';mic.disabled=false;mic.textContent='■ توقف ضبط';say('در حال ضبط…')
- }catch(e){stream?.getTracks().forEach(t=>t.stop());rec=null;fail(e)}
+ }catch(e){stream?.getTracks().forEach(t=>t.stop());rec=null;lock(false)
+  help.textContent=['NotAllowedError','SecurityError'].includes(e.name)?
+   'میکروفون در دسترس نیست. در تنظیمات آیفون ← حریم خصوصی و امنیت ← میکروفون، دسترسی Chrome و سپس مجوز این سایت را در Chrome بررسی کنید.':
+   'ضبط شروع نشد. دسترسی و اتصال میکروفون را بررسی کنید.'
+  mic.textContent='تلاش دوباره'
+ }
 }
 copy.onclick=async()=>{
  try{await navigator.clipboard.writeText(out.value);copy.textContent='کپی شد'}catch{out.select();copy.textContent='انتخاب شد'}

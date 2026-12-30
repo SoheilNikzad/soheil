@@ -1,6 +1,10 @@
-const shell='soheil-port-shell-v1'
-self.oninstall=e=>e.waitUntil(caches.open(shell).then(c=>c.addAll(['./','index.html','app.js','worker.js','models.js','manifest.webmanifest','192.png','512.png','LICENSE.txt','Silero.txt','Credits.txt'])))
-self.onactivate=e=>e.waitUntil(self.clients.claim())
+const shell='soheil-port-shell-v2'
+self.oninstall=e=>e.waitUntil((async()=>{
+ const c=await caches.open(shell)
+ await c.addAll(['outfit.woff2','vazirmatn.woff2','./','index.html','app.js','worker.js','models.js','manifest.webmanifest','192.png','512.png','LICENSE.txt','Silero.txt','Credits.txt'].map(path=>new Request(path,{cache:'reload'})))
+ await self.skipWaiting()
+})())
+self.onactivate=e=>e.waitUntil(Promise.all([self.clients.claim(),caches.delete('soheil-port-shell-v1')]))
 self.onfetch=e=>{
  const u=new URL(e.request.url)
  if(u.origin===location.origin && u.pathname.startsWith('/port/') && e.request.method==='GET')
