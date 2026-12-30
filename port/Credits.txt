@@ -1,0 +1,10 @@
+### License
+
+tinyasr, including the model files in `models/`, is licensed under the [Apache License 2.0](LICENSE).
+
+Models were trained primarily on [YODAS v3](https://huggingface.co/datasets/espnet/yodas3) (ESPnet, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)), a corpus of Creative Commons-licensed YouTube audio; see the dataset card for per-source attribution. Voice activity detection uses [Silero VAD](https://github.com/snakers4/silero-vad) (MIT).
+
+### Attribution
+
+<a id="uzbek-kotib"></a>
+- The Uzbek model was trained in collaboration with [kotib.ai](https://kotib.ai/), which contributed to dataset collection and benchmarking.

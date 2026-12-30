@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Port · گفتار به متن</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="192.png"><link rel="icon" href="192.png"><meta name="theme-color" content="#123b35">
+<style>
+*{box-sizing:border-box}body{background:#f5f6ef;color:#123b35;font:16px/1.7 Vazirmatn,Tahoma,sans-serif;margin:0 auto;padding:4vh 5%;max-width:850px}
+header,nav,section,footer{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header,footer{justify-content:space-between}b{font: bold 32px Comfortaa,sans-serif;display:flex;gap:9px;align-items:center}img{border-radius:13px}
+nav{margin:24px 0 14px}button,select{color:inherit;background:white;border:1px solid #d6dfd6;border-radius:16px;padding:10px 16px;font:inherit;cursor:pointer}select{min-width:0;flex:1}button[aria-pressed=true]{background:#bcf690;border-color:transparent}section button{height:80px}#mic{flex:1;background:#123b35;color:white;font-weight:bold;font-size:19px}#mic.live{background:#a43527}button:disabled{opacity:.55;cursor:wait}
+textarea{width:100%;resize:vertical;border:1px solid #d6dfd6;border-radius:22px;padding:20px;font:18px/1.9 Vazirmatn,Comfortaa,sans-serif;height:34vh;min-height:180px;color:inherit;margin:13px 0}p{margin:14px 0 0}small,a{color:#47655f;font-size:13px}a{margin-inline-start:auto}button:hover{filter:brightness(.94)}
+</style>
+<header><span>گفتار به متن روی دستگاه شما</span><b dir="ltr"><img src="192.png" width="44" alt="">Port</b></header>
+<nav><button id="fa">فارسی</button><button id="en">English</button><select id="langs" aria-label="زبان‌های دیگر"><option value="">زبان‌های دیگر</option></select></nav>
+<section><button id="mic" disabled>● شروع ضبط</button><button id="pick" disabled>انتخاب فایل</button><input hidden type="file" accept="audio/*" id="audio"></section>
+<p id="state" role="status">در حال دریافت موتور…</p><small id="info">دریافت فارسی و انگلیسی · ۶۹ مگابایت</small>
+<textarea id="out" aria-label="متن" placeholder="متن را اینجا ویرایش کنید…"></textarea>
+<footer><button id="copy">کپی</button><button id="clear">پاک کردن</button><a href="Credits.txt">tinyasr</a><a style="margin:0" href="LICENSE.txt">Apache 2.0</a></footer>
+<script src="models.js"></script><script src="app.js"></script></html>
