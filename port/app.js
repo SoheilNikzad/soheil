@@ -3,6 +3,9 @@ const root='https://dkaraush.github.io/tinyasr/', pending=new Map(), worker=new 
 let lang='fa',file,busy=false,rec,cacheOK=true,started=false
 const say=s=>state.textContent=s
 const help=document.querySelector('#help')
+const build=document.createElement('small')
+build.textContent='v5'
+document.querySelector('footer').append(build)
 let ui='fa'
 const tr=(fa,en)=>ui==='en'?en:fa
 const names={
@@ -113,7 +116,21 @@ worker.onerror=e=>{rejectBoot(Error(e.message));fail(e.message)}
 // Keep provisional recognition separate from the editable document.
 const preview=document.createElement('div')
 preview.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;max-height:25vh;overflow:auto;font-size:18px'
-out.before(preview)
+const committed=document.createElement('span'),partial=document.createElement('span')
+committed.style.color='#111';partial.style.color='#1155cc'
+preview.append(committed,partial)
+preview.style.lineHeight='1.8'
+preview.style.background='white'
+preview.style.borderRadius='16px'
+preview.hidden=true
+document.querySelector('section').after(preview)
+function drawLive(){
+ const render=(words,prior)=>words.map((w,i)=>((i||prior)&&!w.join?' ':'')+w.text).join('')
+ committed.textContent=render(frozen,false)
+ partial.textContent=render(draft,frozen.length)
+ preview.style.padding=preview.textContent?'10px 12px':'0'
+ preview.scrollTop=preview.scrollHeight
+}
 let frozen=[],draft=[]
 function liveEvents(events){
  for(const e of events){
@@ -123,8 +140,7 @@ function liveEvents(events){
    frozen.push(...e.words);draft=[]
   }
  }
- preview.textContent=[...frozen,...draft].map((w,i)=>(i&&!w.join?' ':'')+w.text).join('')
- preview.scrollTop=preview.scrollHeight
+ if(events.length)drawLive()
 }
 function finishLive(){
  const text=preview.textContent.trim()
@@ -133,7 +149,7 @@ function finishLive(){
   out.setRangeText((n?'\n':'')+text,n,n,'preserve')
   out.scrollTop=out.scrollHeight
  }
- frozen=[];draft=[];preview.textContent=''
+ frozen=[];draft=[];drawLive();preview.hidden=true
  rec.close();rec=null;mic.className='';mic.textContent=tr('● شروع ضبط',"\u25cf Record")
  lock(false);say(text?tr('آماده',"Ready"):tr('گفتاری تشخیص داده نشد',"No speech detected"))
 }
@@ -169,7 +185,7 @@ async function choose(l){
 }
 fa.onclick=()=>choose('fa');en.onclick=()=>choose('en');langs.onchange=()=>choose(langs.value)
 choose('fa')
-Promise.all([load('fa.tzf'),load('en-ru-uk.tzf'),navigator.serviceWorker?.register('./sw.js',{scope:'/port/'}).then(()=>navigator.serviceWorker.ready)]).then(([, ,sw])=>{offline=cacheOK&&sw?'ready':'incomplete';showOffline()}).catch(()=>{offline='failed';showOffline()})
+Promise.all([load('fa.tzf'),load('en-ru-uk.tzf'),navigator.serviceWorker?.register('./sw.js',{scope:'/port/',updateViaCache:'none'}).then(()=>navigator.serviceWorker.ready)]).then(([, ,sw])=>{offline=cacheOK&&sw?'ready':'incomplete';showOffline()}).catch(()=>{offline='failed';showOffline()})
 async function convert(blob){
  lock(true);say(tr('تبدیل…',"Transcribing\u2026"));started=false
  try{
@@ -195,6 +211,7 @@ mic.onclick=async()=>{
   const resume=ctx.resume()
   stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1}})
   await resume
+  if(ctx.state!=='running')await ctx.resume()
   await ctx.audioWorklet.addModule('./pcm.js')
   const src=ctx.createMediaStreamSource(stream)
   const node=new AudioWorkletNode(ctx,'p',{channelCount:1,channelCountMode:'explicit'})
@@ -216,10 +233,19 @@ mic.onclick=async()=>{
    if(!x){end();return}
    worker.postMessage({type:'audio',x},[x.buffer])
   }
-  node.onprocessorerror=end
+  node.onprocessorerror=()=>{
+   help.textContent=tr('پردازش صدا متوقف شد. دوباره تلاش کنید.','Audio processing stopped. Please retry.')
+   end()
+  }
+  ctx.onstatechange=()=>{
+   if(ended||ctx.state==='running')return
+   if(stopping)end()
+   else if(ctx.state==='interrupted'||ctx.state==='suspended')ctx.resume().catch(()=>stop())
+  }
   stream.getAudioTracks()[0].onended=stop
   src.connect(node);node.connect(ctx.destination)
-  preview.dir=out.dir
+  preview.dir=out.dir;preview.hidden=false
+  mic.scrollIntoView({block:'nearest'})
   rec={stop,close(){
    ended=true;node.port.close();src.disconnect();node.disconnect()
    stream.getTracks().forEach(t=>t.stop());ctx.close()
