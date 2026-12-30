@@ -4,7 +4,7 @@ let lang='fa',file,busy=false,rec,cacheOK=true,started=false
 const say=s=>state.textContent=s
 const help=document.querySelector('#help')
 const build=document.createElement('small')
-build.textContent='v5'
+build.textContent='v6'
 document.querySelector('footer').append(build)
 let ui='fa'
 const tr=(fa,en)=>ui==='en'?en:fa
@@ -45,8 +45,8 @@ function localize(l){
  pick.textContent=tr('انتخاب فایل','Choose file')
  clear.textContent=tr('پاک کردن','Clear')
  copy.textContent=tr('کپی','Copy')
- out.placeholder=tr('متن را اینجا ویرایش کنید…','Edit your transcript here…')
- out.setAttribute('aria-label',tr('متن','Transcript'))
+ editor.dataset.hint=tr('متن را اینجا ویرایش کنید…','Edit your transcript here…')
+ editor.setAttribute('aria-label',tr('متن','Transcript'))
  help.textContent=''
  showOffline()
  document.querySelectorAll('#meters>div').forEach(box=>box.refresh())
@@ -97,7 +97,11 @@ async function bytes(path,ui){
 }
 let resolveBoot,rejectBoot
 const boot=new Promise((ok,no)=>{resolveBoot=ok;rejectBoot=no})
-Promise.all([bytes('web/tinyasr.wasm'),bytes('models/silero_vad.onnx.gz')]).then(([wasm,vad])=>worker.postMessage({type:'init',threads:1,wasm,vad},[wasm,vad])).catch(rejectBoot)
+async function engine(){
+ const fast=await bytes('web/tinyasr-relaxed.wasm').catch(()=>null)
+ return fast&&WebAssembly.validate(fast)?fast:bytes('web/tinyasr.wasm')
+}
+Promise.all([engine(),bytes('models/silero_vad.onnx.gz')]).then(([wasm,vad])=>worker.postMessage({type:'init',threads:1,wasm,vad},[wasm,vad])).catch(rejectBoot)
 function load(name){
  if(!pending.has(name)){const ui=meter(name);pending.set(name,new Promise((ok,no)=>{
   Promise.all([bytes('models/'+name+'.gz',ui),boot]).then(([buf])=>{
@@ -114,42 +118,53 @@ function lock(value){
 function fail(e){lock(false);say(tr('عملیات انجام نشد. دوباره تلاش کنید.',"Could not complete the operation. Try again."))}
 worker.onerror=e=>{rejectBoot(Error(e.message));fail(e.message)}
 // Keep provisional recognition separate from the editable document.
-const preview=document.createElement('div')
-preview.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;max-height:25vh;overflow:auto;font-size:18px'
-const committed=document.createElement('span'),partial=document.createElement('span')
-committed.style.color='#111';partial.style.color='#1155cc'
-preview.append(committed,partial)
-preview.style.lineHeight='1.8'
-preview.style.background='white'
-preview.style.borderRadius='16px'
-preview.hidden=true
-document.querySelector('section').after(preview)
-function drawLive(){
- const render=(words,prior)=>words.map((w,i)=>((i||prior)&&!w.join?' ':'')+w.text).join('')
- committed.textContent=render(frozen,false)
- partial.textContent=render(draft,frozen.length)
- preview.style.padding=preview.textContent?'10px 12px':'0'
- preview.scrollTop=preview.scrollHeight
+const editor=document.createElement('div')
+editor.id='out';editor.setAttribute('contenteditable','plaintext-only')
+if(!editor.isContentEditable)editor.contentEditable='true'
+editor.setAttribute('role','textbox');editor.setAttribute('aria-multiline','true')
+editor.style.cssText='box-sizing:border-box;width:100%;height:34vh;min-height:180px;margin:13px 0;padding:20px;border:1px solid #dadce0;border-radius:22px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:18px/1.9 Outfit,Vazirmatn,sans-serif;color:#111;background:white;overflow-anchor:none'
+const style=document.createElement('style')
+style.textContent='#out:empty:before{content:attr(data-hint);color:#757575;pointer-events:none}'
+document.head.append(style)
+out.replaceWith(editor)
+const partial=document.createElement('span')
+partial.contentEditable='false';partial.style.color='#1155cc'
+let segment=null,edited=false
+editor.oninput=()=>{edited=true}
+function follow(){
+ if(document.activeElement!==editor)editor.scrollTop=editor.scrollHeight
 }
-let frozen=[],draft=[]
+function appendText(text){
+ if(!text)return
+ editor.append(document.createTextNode(text));follow()
+}
 function liveEvents(events){
  for(const e of events){
-  if(e.type==='partial')draft=[...e.open,...e.tail]
-  if(e.type==='commit'||e.type==='replace'){
-   if(e.type==='replace')frozen=[]
-   frozen.push(...e.words);draft=[]
+  if(e.type==='partial'){
+   const words=e.open.concat(e.tail)
+   if(!partial.isConnected)editor.append(partial)
+   const candidate=(segment?' ':partial.previousSibling?'\n':'')+words.map((w,i)=>(i&&!w.join?' ':'')+w.text).join('')
+   if(partial.textContent!==candidate)partial.textContent=candidate
+  }else if(e.type==='commit'||e.type==='replace'){
+   partial.remove();partial.textContent=''
+   const str=e.words.map((w,i)=>(i&&!w.join?' ':'')+w.text).join('')
+   if(e.type==='replace'&&segment){
+    if(!edited&&segment.isConnected)segment.textContent=str
+   }else if(str){
+    if(!segment){
+     if(editor.textContent)editor.append(document.createTextNode('\n'))
+     segment=document.createElement('span');editor.append(segment)
+    }
+    if(!segment.isConnected){segment=document.createElement('span');editor.append(segment)}
+    segment.append(document.createTextNode((segment.lastChild&&!e.words[0].join?' ':'')+str))
+   }
   }
  }
- if(events.length)drawLive()
+ if(events.length)follow()
 }
 function finishLive(){
- const text=preview.textContent.trim()
- if(text){
-  const n=out.value.length
-  out.setRangeText((n?'\n':'')+text,n,n,'preserve')
-  out.scrollTop=out.scrollHeight
- }
- frozen=[];draft=[];drawLive();preview.hidden=true
+ const text=!!segment
+ partial.remove();partial.textContent='';segment=null
  rec.close();rec=null;mic.className='';mic.textContent=tr('● شروع ضبط',"\u25cf Record")
  lock(false);say(text?tr('آماده',"Ready"):tr('گفتاری تشخیص داده نشد',"No speech detected"))
 }
@@ -168,7 +183,7 @@ worker.onmessage=({data:m})=>{
  }
  if(m.type==='events')for(const item of m.ev)if(item.type==='commit'){
   const s=item.words.map((w,i)=>(i&&!w.join?' ':'')+w.text).join('')
-  if(s){out.value+=(out.value?(started?' ':'\n'):'')+s;started=true;out.scrollTop=out.scrollHeight}
+  if(s){appendText((editor.textContent?(started?' ':'\n'):'')+s);started=true}
  }
  if(m.type==='progress')say(tr('تبدیل · ',"Transcribing \u00b7 ")+Math.round(m.done*100)+tr('٪',"%"))
  if(m.type==='filedone'){lock(false);say(started?tr('آماده',"Ready"):tr('گفتاری تشخیص داده نشد',"No speech detected"))}
@@ -179,7 +194,7 @@ async function choose(l){
  localize(l);lang=l;file=MODELS.find(m=>m.langs.includes(l)).file
  fa.setAttribute('aria-pressed',l==='fa');en.setAttribute('aria-pressed',l==='en')
  langs.value=['fa','en'].includes(l)?'':l
- out.dir=/^(fa|ar|he|ur|ku-Sorani)/.test(l)?'rtl':'ltr'
+ editor.dir=/^(fa|ar|he|ur|ku-Sorani)/.test(l)?'rtl':'ltr'
  mic.disabled=pick.disabled=true;say(tr('در حال آماده‌سازی · ',"Preparing \u00b7 ")+l)
  try{await load(file);if(lang===l){mic.disabled=pick.disabled=false;say(tr('آماده',"Ready"))}}catch(e){pending.delete(MODELS.find(m=>m.langs.includes(l)).file);if(lang===l)fail(e)}
 }
@@ -209,13 +224,13 @@ mic.onclick=async()=>{
  try{
   ctx=new (window.AudioContext||window.webkitAudioContext)()
   const resume=ctx.resume()
-  stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1}})
+  stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:false,noiseSuppression:false,autoGainControl:false}})
   await resume
   if(ctx.state!=='running')await ctx.resume()
   await ctx.audioWorklet.addModule('./pcm.js')
   const src=ctx.createMediaStreamSource(stream)
   const node=new AudioWorkletNode(ctx,'p',{channelCount:1,channelCountMode:'explicit'})
-  let stopping=false,ended=false
+  let stopping=false,ended=false,heard=0,peak=0,raw=true
   function end(){
    if(ended)return
    ended=true
@@ -231,6 +246,15 @@ mic.onclick=async()=>{
   node.port.onmessage=({data:x})=>{
    if(ended)return
    if(!x){end();return}
+   if(raw){
+    for(const v of x)peak=Math.max(peak,Math.abs(v))
+    heard+=x.length
+    if(peak>=0.001)raw=false
+    else if(heard>=32000){
+     raw=false
+     stream.getAudioTracks()[0].applyConstraints({echoCancellation:true,autoGainControl:true,noiseSuppression:true}).catch(()=>{})
+    }
+   }
    worker.postMessage({type:'audio',x},[x.buffer])
   }
   node.onprocessorerror=()=>{
@@ -244,8 +268,7 @@ mic.onclick=async()=>{
   }
   stream.getAudioTracks()[0].onended=stop
   src.connect(node);node.connect(ctx.destination)
-  preview.dir=out.dir;preview.hidden=false
-  mic.scrollIntoView({block:'nearest'})
+  edited=false;segment=null
   rec={stop,close(){
    ended=true;node.port.close();src.disconnect();node.disconnect()
    stream.getTracks().forEach(t=>t.stop());ctx.close()
@@ -260,7 +283,7 @@ mic.onclick=async()=>{
  }
 }
 copy.onclick=async()=>{
- try{await navigator.clipboard.writeText(out.value);copy.textContent=tr('کپی شد',"Copied")}catch{out.select();copy.textContent=tr('انتخاب شد',"Selected")}
+ try{await navigator.clipboard.writeText(editor.innerText);copy.textContent=tr('کپی شد',"Copied")}catch{getSelection().selectAllChildren(editor);copy.textContent=tr('انتخاب شد',"Selected")}
  setTimeout(()=>copy.textContent=tr('کپی',"Copy"),1600)
 }
-clear.onclick=()=>{out.value='';out.focus()}
+clear.onclick=()=>{editor.replaceChildren();partial.textContent='';edited=true;editor.focus({preventScroll:true})}
