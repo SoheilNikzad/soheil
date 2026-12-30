@@ -59,7 +59,39 @@ function lock(value){
 }
 function fail(e){lock(false);say('خطا · '+e)}
 worker.onerror=e=>{rejectBoot(Error(e.message));fail(e.message)}
+// Keep provisional recognition separate from the editable document.
+const preview=document.createElement('div')
+preview.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;max-height:25vh;overflow:auto;font-size:18px'
+out.before(preview)
+let frozen=[],draft=[]
+function liveEvents(events){
+ for(const e of events){
+  if(e.type==='partial')draft=[...e.open,...e.tail]
+  if(e.type==='commit'||e.type==='replace'){
+   if(e.type==='replace')frozen=[]
+   frozen.push(...e.words);draft=[]
+  }
+ }
+ preview.textContent=[...frozen,...draft].map((w,i)=>(i&&!w.join?' ':'')+w.text).join('')
+ preview.scrollTop=preview.scrollHeight
+}
+function finishLive(){
+ const text=preview.textContent.trim()
+ if(text){
+  const n=out.value.length
+  out.setRangeText((n?'\n':'')+text,n,n,'preserve')
+  out.scrollTop=out.scrollHeight
+ }
+ frozen=[];draft=[];preview.textContent=''
+ rec.close();rec=null;mic.className='';mic.textContent='● شروع ضبط'
+ lock(false);say(text?'آماده':'گفتاری تشخیص داده نشد')
+}
 worker.onmessage=({data:m})=>{
+ if(rec){
+  if(m.type==='events'){liveEvents(m.ev);return}
+  if(m.type==='stopped'){finishLive();return}
+  if(m.type==='error')finishLive()
+ }
  if(m.type==='ready')resolveBoot()
  if(m.type==='loaded'){waiting.get(m.file).ok();waiting.delete(m.file)}
  if(m.type==='error'){
@@ -104,20 +136,46 @@ async function convert(blob){
 pick.onclick=()=>audio.click()
 audio.onchange=()=>{if(audio.files.length)convert(audio.files[0]);audio.value=''}
 mic.onclick=async()=>{
- if(rec){mic.disabled=true;rec.stop();return}
+ if(rec){rec.stop();return}
  help.textContent='';mic.textContent='● شروع ضبط'
- lock(true);let stream
+ lock(true);let stream,ctx
  try{
-  stream=await navigator.mediaDevices.getUserMedia({audio:true})
-  rec=new MediaRecorder(stream);const parts=[]
-  rec.ondataavailable=e=>parts.push(e.data)
-  rec.onstop=()=>{
+  ctx=new (window.AudioContext||window.webkitAudioContext)()
+  const resume=ctx.resume()
+  stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1}})
+  await resume
+  await ctx.audioWorklet.addModule('./pcm.js')
+  const src=ctx.createMediaStreamSource(stream)
+  const node=new AudioWorkletNode(ctx,'p',{channelCount:1,channelCountMode:'explicit'})
+  let stopping=false,ended=false
+  function end(){
+   if(ended)return
+   ended=true
    stream.getTracks().forEach(t=>t.stop())
-   const blob=new Blob(parts,{type:rec.mimeType});rec=null
-   mic.className='';mic.textContent='● شروع ضبط';convert(blob)
+   worker.postMessage({type:'stop'})
   }
-  rec.start();mic.className='live';mic.disabled=false;mic.textContent='■ توقف ضبط';say('در حال ضبط…')
- }catch(e){stream?.getTracks().forEach(t=>t.stop());rec=null;lock(false)
+  function stop(){
+   if(stopping||ended)return
+   stopping=true;mic.disabled=true;say('تکمیل متن…')
+   if(ctx.state==='running')node.port.postMessage('flush')
+   else end()
+  }
+  node.port.onmessage=({data:x})=>{
+   if(ended)return
+   if(!x){end();return}
+   worker.postMessage({type:'audio',x},[x.buffer])
+  }
+  node.onprocessorerror=end
+  stream.getAudioTracks()[0].onended=stop
+  src.connect(node);node.connect(ctx.destination)
+  preview.dir=out.dir
+  rec={stop,close(){
+   ended=true;node.port.close();src.disconnect();node.disconnect()
+   stream.getTracks().forEach(t=>t.stop());ctx.close()
+  }}
+  worker.postMessage({type:'start',file,lang})
+  mic.className='live';mic.disabled=false;mic.textContent='■ توقف ضبط';say('در حال ضبط…')
+ }catch(e){ctx?.close();stream?.getTracks().forEach(t=>t.stop());rec=null;lock(false)
   help.textContent=['NotAllowedError','SecurityError'].includes(e.name)?
    'میکروفون در دسترس نیست. در تنظیمات آیفون ← حریم خصوصی و امنیت ← میکروفون، دسترسی Chrome و سپس مجوز این سایت را در Chrome بررسی کنید.':
    'ضبط شروع نشد. دسترسی و اتصال میکروفون را بررسی کنید.'
